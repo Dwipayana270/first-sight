@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>First Sight</title>
-<meta name="claude:search" content="A mobile piano course for adult beginners, in the order of a classic adult method book. 30 lessons go from finger numbers and middle C to chords, G position, scales, keys, easy Für Elise and an easy Chopin prelude. Each lesson has a short explanation, a finger warm-up, a theory quiz, a real piece with a backing band, and one new melody for sight-reading. The page reads a real keyboard through a MIDI cable or the microphone and checks notes and timing. Deep blue night look with a moonlit rice terrace.">
+<meta name="claude:search" content="A mobile piano course for adult beginners, in the order of a classic adult method book. 33 lessons go from finger numbers and middle C to chords, G position, scales, keys, easy Für Elise and an easy Chopin prelude. Each lesson has a short explanation, a finger warm-up, a theory quiz, a real piece with a backing band, and one new melody for sight-reading. The page reads a real keyboard through a MIDI cable or the microphone and checks notes and timing. Deep blue night look with a moonlit rice terrace.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1a3d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -206,6 +206,11 @@ const POS={ // hand position: midi -> finger
  CA:{h:'L',name:'Thumb on E above middle C',home:55,n:{53:5,54:5,55:5,56:3,57:3,59:2,62:1,63:1,64:1}},
  CB:{h:'L',name:'Little finger on E',home:52,n:{51:5,52:5,54:3,55:3,56:3,60:1,61:1,62:1}},
  CC:{h:'L',name:'Little finger on low B',home:52,n:{47:5,51:3,52:5,55:3,57:1,59:1}},
+ HC:{h:'R',name:'Thumb on middle C',home:60,n:{59:1,60:1,62:2,64:3,65:4,67:5}},
+ HF:{h:'R',name:'Thumb on middle C',home:60,n:{60:1,65:3,69:5}},
+ HG:{h:'R',name:'Thumb on G',home:67,n:{66:1,67:1,69:2,71:3,72:4,74:5}},
+ HK:{h:'R',name:'Thumb on G',home:67,n:{67:1,72:3,76:5}},
+ LQ:{h:'L',name:'Little finger on D',home:50,n:{49:5,50:5,52:4,53:3,55:2,57:1,58:1}},
  LD:{h:'L',name:'Thumb on A below middle C',home:50,n:{50:5,52:4,54:3,55:2,57:1}},
  RF:{h:'R',name:'Thumb on F',home:65,n:{65:1,67:2,69:3,70:4,72:5}},
  LF:{h:'L',name:'Thumb on middle C',home:53,n:{53:5,55:4,57:3,58:2,60:1}},
@@ -297,6 +302,13 @@ const LES=[
  ['Three chords, many songs','C, F and G7 are enough for hundreds of songs in C.','t:C:2 F:2|G7:2 C:2']],
  feel:['C:2 F:2|C:4','C:2 F:2|G7:2 C:2'],qz:[['Which chord is this?','t:F:4',['F','C','G7']],['Which note stays the same from C to F?',null,['C','G','E']],['Which chord is this?','t:G7:4',['G7','F','C']]],
  pc:{t:'Jingle Bells',by:'Pierpont, chorus',grand:1,pg:[[BX,'E4 E4 E4:2 & C:4|E4 E4 E4:2 & C:4|E4 G4 C4 D4 & C:4|E4:4 & C:4'],[BX,'F4 F4 F4 F4 & F:4|F4 E4 E4 E4 & C:4|E4 D4 D4 E4 & G7:4|D4:2 G4:2 & G7:4'],[BX,'E4 E4 E4:2 & C:4|E4 E4 E4:2 & C:4|E4 G4 C4 D4 & C:4|E4:4 & C:4'],[BX,'F4 F4 F4 F4 & F:4|F4 E4 E4 E4 & C:4|G4 G4 F4 D4 & G7:4|C4:4 & C:4']],ch:'C C C C F C G7 G7 C C C C F C G7 C'},sr:{kind:'acc'}},
+{k:'b1',u:3,t:'Chords in the right hand',i:'The same three chords, hands swapped.',p:['HC','HF'],wp:['HC','HF','LC'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,fs:['rC','rG7','rC','rF','rG7'],c:[
+ ['C: fingers 1, 3 and 5','Now the thumb has the lowest note. C, E and G, starting on middle C.','keys@HC:60,64,67'],
+ ['G7: fingers 1, 4 and 5','The little finger stays on G. The thumb steps down to B, and finger 4 plays F.','keys@HC:59,65,67'],
+ ['F: fingers 1, 3 and 5','The thumb stays on C. Finger 3 plays F, and the little finger reaches up to A.','keys@HF:60,65,69'],
+ ['The left hand sings','The tune is now below the chords. Play the left hand clearly and keep the chords light.',null]],
+ feel:['rC:2 rG7:2|rC:4','rC:2 rF:2|rG7:2 rC:2'],qz:[['Which right fingers play G7?',null,['1, 4, 5','1, 3, 5','1, 2, 3']],['Which chord is this?','t:rF:4',['F','C','G7']],['From C to G7, which finger stays?',null,['5, on G','1, on C','3, on E']]],
+ pc:{t:'Jingle Bells, left hand sings',by:'Pierpont, chorus',grand:1,pg:[[['HC','HF','LC'],'rC:4 & E3 E3 E3:2|rC:4 & E3 E3 E3:2|rC:4 & E3 G3 C3 D3|rC:4 & E3:4'],[['HC','HF','LC'],'rF:4 & F3 F3 F3 F3|rC:4 & F3 E3 E3 E3|rG7:4 & G3 G3 F3 D3|rC:4 & C3:4']],ch:'C C C C F C G7 C'},sr:{p:B2}},
 {k:'a14',u:3,t:'Tied notes',i:'One sound across the bar line.',p:BX,set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,c:[
  ['A curve joins two equal notes','Play the first note only. Hold it through the second and keep counting.','t:G4:2 G4~:2'],
  ['Starting after beat one','This song begins with a rest. Count one, then come in on two.','t:r C4 E4 F4|G4:4']],
@@ -331,6 +343,13 @@ const LES=[
  feel:['G:2 CG:2|G:4','G:2 CG:2|D7:2 G:2'],qz:[['Which chord has the notes G, C, E?',null,['C','G','D7']],['Moving a song to a new key is called...',null,['Transposing','Tying','Resting']],['Which chord is this?','t:D7:4',['D7','G','C']]],
  pc:{t:'When the Saints, in G',by:'Traditional',key:1,grand:1,pg:[[GG,'r G4 B4 C5|D5:4 & G:4|D5~ G4 B4 C5 & G:4|D5:4 & G:4'],[GG,'r G4 B4 C5 & G:4|D5:2 B4:2 & G:4|G4:2 B4:2 & G:4|A4:4 & D7:4'],[GG,'r B4 B4 A4 & G:4|G4:3 G4 & G:4|B4:2 D5 D5 & G:4|D5 C5:3 & CG:4'],[GG,'C5:2 B4 C5 & CG:4|D5:2 B4:2 & G:4|G4:2 A4:2 & D7:4|G4:4 & G:4']],ch:'G G G G G G G D7 G G G C C G D7 G'},sr:{p:['RG','GL'],key:1,ton:7}},
 
+{k:'b2',u:4,t:'Right-hand chords in G',i:'G, C and D7 in the other hand.',p:['HG','HK'],wp:['HG','HK','GL'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,key:1,fs:['rG','rD7','rG','rCG','rD7'],c:[
+ ['G: fingers 1, 3 and 5','G, B and D, with the thumb on G.','keys@HG:67,71,74'],
+ ['D7: fingers 1, 4 and 5','The little finger stays on D. The thumb steps down to F sharp, and finger 4 plays C.','keys@HG:66,72,74'],
+ ['C: fingers 1, 3 and 5','The thumb stays on G. Finger 3 plays C, and the little finger reaches up to E.','keys@HK:67,72,76'],
+ ['You know this movement','It is the same as C, G7 and F in the last unit, only starting on G.','t:rG:2 rCG:2|rD7:2 rG:2']],
+ feel:['rG:2 rD7:2|rG:4','rG:2 rCG:2|rD7:2 rG:2'],qz:[['Which chord is this?','t:rD7:4',['D7','G','C']],['Which right fingers play D7?',null,['1, 4, 5','1, 3, 5','2, 3, 4']],['From G to C, which finger stays?',null,['1, on G','5, on D','3, on B']]],
+ pc:{t:'When the Saints, left hand sings',by:'Traditional',key:1,grand:1,pg:[[['HG','HK','GL'],'r G2 B2 C3|rG:4 & D3:4|rG:4 & D3~ G2 B2 C3|rG:4 & D3:4'],[['HG','HK','GL'],'rG:4 & r G2 B2 C3|rG:4 & D3:2 B2:2|rG:4 & G2:2 B2:2|rD7:4 & A2:4'],[['HG','HK','GL'],'rG:4 & r B2 B2 A2|rG:4 & G2:3 G2|rG:4 & B2:2 D3 D3|rCG:4 & D3 C3:3'],[['HG','HK','GL'],'rCG:4 & C3:2 B2 C3|rG:4 & D3:2 B2:2|rD7:4 & G2:2 A2:2|rG:4 & G2:4']],ch:'G G G G G G G D7 G G G C C G D7 G'},sr:{p:['RG','GL'],key:1,ton:7}},
 {k:'a20',u:5,t:'Both thumbs on middle C',i:'The hands share one key.',p:['RC','LM'],set:0,nw:[59,57],iv:[0,1,2],bars:4,r:HALF,grand:1,c:[
  ['Middle C position','Both thumbs rest on middle C. The left hand now goes down from the thumb: C, B, A, G, F.','keys:53,55,57,59,60,62,64,65,67'],
  ['B and A','B sits on top of the bass staff. A is on the top line.','t:B3 A3 G3 F3']],
@@ -398,6 +417,13 @@ const LES=[
   [['E1','E2','E3','E4','EL','EG'],'r r @E1 E5:.5 D#5:.5|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|A4:1.5 @E2 C4:.5 E4:.5 A4:.5 & A2+E3+A3:3|B4:1.5 @E3 E4:.5 G#4:.5 B4:.5 & @EG E3+G#3+B3:3'],
   [['E1','E2','E3','E4','EL','EG'],'C5:1.5 @E3 E4:.5 @E1 E5:.5 D#5:.5 & A2+E3+A3:3|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|A4:1.5 @E2 C4:.5 E4:.5 A4:.5 & A2+E3+A3:3|B4:1.5 @E4 E4:.5 C5:.5 B4:.5 & @EG E3+G#3+B3:3'],
   [['E1','E2','E3','E4','EL','EG'],'A4:2 E5:.5 D#5:.5 & A2+E3+A3:3|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|B4:1.5 @E4 E4:.5 C5:.5 B4:.5 & @EG E3+G#3+B3:3|@E1 A4:3 & A2+E3+A3:3']],ch:'- - Am E7 Am - Am E7 Am - E7 Am',st:'pad'},sr:{ton:9}},
+{k:'b3',u:8,t:'The key of D minor',i:'One flat, and a darker home.',p:['LQ'],wp:['RM','LQ'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,key:-1,fs:['Dm','A7','Dm','Gm','A7'],c:[
+ ['Same signature as F major','One flat means F major or D minor. If the piece comes home to D, it is D minor.','t:D4 F4 A4 F4|D4:4'],
+ ['The D minor chord','D, F and A: fingers 5, 3 and 1.','keys:50,53,57'],
+ ['A7 leads home','Finger 5 steps down to C sharp, finger 2 plays G, and the thumb stays on A.','keys:49,55,57'],
+ ['The G minor chord','Finger 5 stays on D. Finger 2 plays G and the thumb reaches up to B flat.','keys:50,55,58']],
+ feel:['D4 E4 F4 G4|A4 F4 D4:2','Dm:2 A7:2|Dm:4','Dm:2 Gm:2|A7:2 Dm:2'],qz:[['Which major key shares its signature with D minor?',null,['F major','C major','G major']],['Which notes make the D minor chord?',null,['D, F, A','D, E, F','D, G, B']],['Which chord wants to go home to D minor?',null,['A7','G7','C']]],
+ pc:{t:'Swan Lake theme',by:'Tchaikovsky, shortened and made easier',key:-1,grand:1,pg:[[['RM','LQ'],'A4:2 D4:.5 E4:.5 F4:.5 G4:.5 & Dm:4|A4:1.5 F4:.5 A4:1.5 F4:.5 & Dm:4|A4:1.5 D4:.5 F4 D4 & Dm:4|D4:2 G4:.5 F4:.5 E4 & Gm:2 A7:2'],[['RM','LQ'],'A4:2 D4:.5 E4:.5 F4:.5 G4:.5 & Dm:4|A4:1.5 F4:.5 A4:1.5 F4:.5 & Dm:4|A4:1.5 D4:.5 F4 E4 & Dm:2 A7:2|D4:4 & Dm:4']],ch:'Dm Dm Dm Gm.A7 Dm Dm Dm.A7 Dm',st:'soft'},sr:{p:['RM','LN'],key:-1,ton:2}},
 {k:'a30',u:8,t:'Chopin: Prelude in E minor',i:'A song over slowly falling chords.',p:['CR'],wp:['CR','CS','CA','CB','CC'],set:[69,71,72],nw:[],iv:[0,1],bars:4,r:HALF,grand:1,key:1,c:[
  ['The right hand has almost nothing','B, C, B. It is a sigh. Hold each long note to the end and let the short one lean into the next bar.','t:B4:3 C5|B4:3 C5'],
  ['The left hand moves one finger at a time','Look for the one note that falls by a half step. The other fingers stay. This is the heart of the piece.','t:@CA G3+B3+E4:4|@CA F#3+A3+E4:2 @CA F#3+A3+D#4:2'],
@@ -405,7 +431,7 @@ const LES=[
  feel:['@CA G3+B3+E4:4|@CA F#3+A3+E4:2 @CA F#3+A3+D#4:2','@CA F3+A3+D#4:2 @CA F3+G#3+D4:2|@CB E3+G#3+D4:2 @CB E3+G3+C#4:2','@CB E3+G3+C4:2 @CB E3+F#3+C4:2|@CB E3+F#3+C4:2 @CB D#3+F#3+C4:2'],qz:[['Which major key shares its signature with E minor?',null,['G major','C major','F major']],['The left-hand notes mostly move down by...',null,['Half steps','Fifths','Octaves']],['Which hand sings?',null,['The right','The left']]],
  pc:{t:'Prelude in E minor',by:'Chopin, Op. 28 No. 4, opening, made easier',key:1,grand:1,pg:[
   [['CR','CS','CA','CB','CC'],'p! B4:3 C5 & @CA G3+B3+E4:4|B4:3 C5 & @CA F#3+A3+E4:2 F#3+A3+D#4:2|B4:3 C5 & @CA F3+A3+D#4:2 F3+G#3+D4:2|B4:3 Bb4 & @CB E3+G#3+D4:2 E3+G3+D4 E3+G3+C#4'],
-  [['CR','CS','CA','CB','CC'],'A4:3 B4 & @CB E3+G3+C4:2 E3+F#3+C4:2|A4:3 B4 & @CB E3+F#3+C4:2 D#3+F#3+C4:2|@CS A4:3 F#4 & @CC B2+D#3+A3:4|@CS E4:4 & @CC E3+G3+B3:4']],ch:'- - - - - - - -',st:'none'},sr:{set:0,iv:[0,1,2],mix:[{p:['RF','LF'],key:-1,ton:5,kn:'F major'},{p:['RD','GL'],key:1,ton:7,kn:'G major'},{p:['RA','LA'],key:0,ton:9,kn:'A minor'},{p:B2,key:0,ton:0,kn:'C major'}]}}];
+  [['CR','CS','CA','CB','CC'],'A4:3 B4 & @CB E3+G3+C4:2 E3+F#3+C4:2|A4:3 B4 & @CB E3+F#3+C4:2 D#3+F#3+C4:2|@CS A4:3 F#4 & @CC B2+D#3+A3:4|@CS E4:4 & @CC E3+G3+B3:4']],ch:'- - - - - - - -',st:'none'},sr:{set:0,iv:[0,1,2],mix:[{p:['RF','LF'],key:-1,ton:5,kn:'F major'},{p:['RD','GL'],key:1,ton:7,kn:'G major'},{p:['RA','LA'],key:0,ton:9,kn:'A minor'},{p:['RM','LN'],key:-1,ton:2,kn:'D minor'},{p:B2,key:0,ton:0,kn:'C major'}]}}];
 /* k is the saved name of a lesson: never change it, or finished lessons are lost */
 LES.forEach((l,i)=>{l.id=i+1;l.m=l.m||4;l.r=l.r||[Q];l.abc=1});
 const SONGS=LES.map(l=>({...l.pc,k:'q'+l.k,les:l.k,u:l.u,song:1}));
@@ -588,7 +614,7 @@ function drawScore(el,mel,o={}){if(el.id==='score')$('play').classList.toggle('g
     if(n.st)g+=`<circle cx="${x1+hw/2}" cy="${(up?yl:yh)+(up?1:-1)*(((up?cg.lo:cg.hi)%2)?1.05:1.5)*sp}" r="${Math.max(1.7,.22*sp)}" fill="currentColor"/>`;
     if(n.sl==='s')slur={x:x1+hw/2,ys:[]};if(slur&&n.h===(slur.h||n.h)){slur.h=n.h;slur.ys.push(n.h==='R'?Math.max(yl+1.1*sp,up?0:yl+3.6*sp):Math.min(yh-1.1*sp,up?yh-3.6*sp:1e9));if(n.sl==='e'){const R=n.h==='R',y0=R?Math.max(...slur.ys):Math.min(...slur.ys),q=(R?1:-1),x2=x1+hw/2;s+=`<path d="M${slur.x} ${y0}C${slur.x+(x2-slur.x)*.25} ${y0+q*1.3*sp} ${x2-(x2-slur.x)*.25} ${y0+q*1.3*sp} ${x2} ${y0}" stroke="var(--soft)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;slur=null}}
     const shift=b.low||b.mix?seen[n.h]!==n.p:prevPos!==b.p+n.h;seen[n.h]=n.p;const op=n.tied?0:o.fing?o.fing(n,i,shift||(n.c&&seen.c)):1;if(!n.c)seen.c=shift;prevPos=b.p+n.h;
-    const sl=n.d<4?3.5:0,row=cg.ns.length>2&&n.h==='L',m3=cg.ns.length>2&&!row,fs=row?Math.max(13,1.7*sp):m3?Math.max(11,1.75*sp):Math.max(cg.ns.length>1?13:16,1.9*sp),fg=.86*fs,fy=n.h==='R'?Math.min(Y-4*sp,yh-(up?sl:0)*sp)-(n.st&&!up?1.9:1.1)*sp-rk*fg:Math.max(Y,yl+(up?0:sl)*sp)+(m3?.9*sp+.75*fs:Math.max(2.5*sp,.72*fs+.9*sp))+(n.st&&up?1.1*sp:0)+(row?0:(cg.ns.length-1-rk)*fg),fz=Math.max(.72*fs+1,Math.min(H-2,fy));
+    const sl=n.d<4?3.5:0,row=cg.ns.length>2,m3=cg.ns.length>2&&!row,fs=row?Math.max(13,1.7*sp):m3?Math.max(11,1.75*sp):Math.max(cg.ns.length>1?13:16,1.9*sp),fg=.86*fs,fy=n.h==='R'?Math.min(Y-4*sp,yh-(up?sl:0)*sp)-(n.st&&!up?1.9:1.1)*sp-(row?0:rk*fg):Math.max(Y,yl+(up?0:sl)*sp)+(m3?.9*sp+.75*fs:Math.max(2.5*sp,.72*fs+.9*sp))+(n.st&&up?1.1*sp:0)+(row?0:(cg.ns.length-1-rk)*fg),fz=Math.max(.72*fs+1,Math.min(H-2,fy));
     s+=`<g data-i="${i}" class="nt">${g}</g>`;if(op>0&&n.f)s+=`<text data-f="${i}" x="${x1+hw/2+(row?(rk-(cg.ns.length-1)/2)*.72*fs:0)}" y="${fz}" text-anchor="middle" font-family="Newsreader,serif" font-weight="700" font-size="${fs}" fill="${col(n.h)}" opacity="${op}">${n.f}</text>`;
     out.push({x:x1+hw/2,y,yT:yT-2.6*sp,yB:yB+(2.6)*sp,w:Math.max(2.6*sp,24),my:Y+(n.h==='R'?(gr?3:2.7):-6.4)*sp});i++})})}
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect id="band" rx="8" fill="var(--band)" width="0" height="0"/>${s}</svg>`;
@@ -621,13 +647,13 @@ const drawHand=el=>{const f=[[46,92,-38,58,1],[84,48,-8,82,2],[116,38,0,92,3],[1
 
 /* ---------- Making music ---------- */
 /* Short notation: "E4 F4:2 | C4+E4:2 r | E4:4 & C:4". + joins notes, :2 is the length, ~ is tied from the note before, r is a rest, & adds the left hand */
-const CH={C:[48,52,55],G7:[47,53,55],F:[48,53,57],G:[43,47,50],D7:[42,48,50],CG:[43,48,52],FF:[53,57,60],C7:[52,58,60]};
+const CH={C:[48,52,55],G7:[47,53,55],F:[48,53,57],G:[43,47,50],D7:[42,48,50],CG:[43,48,52],FF:[53,57,60],C7:[52,58,60],rC:[60,64,67],rG7:[59,65,67],rF:[60,65,69],rG:[67,71,74],rD7:[66,72,74],rCG:[67,72,76],Dm:[50,53,57],A7:[49,55,57],Gm:[50,55,58]};
 const midi=t=>{const m=t.match(/^([A-G])([#b]?)(\d)$/);return SEMI[LET.indexOf(m[1])]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)};
 const stack=(p,ms,d)=>ms.map((m,i)=>({...N(p,m,d),...(i?{c:1}:{})}));
 const part=(ps,t,h)=>{let dyn=null;const all=ps;const out=t.trim().split(/\s+/).flatMap(k=>{if(k[0]==='@'){ps=[k.slice(1),...all];return[]}if(k.endsWith('!')){dyn=k.slice(0,-1);return[]}let[a,d]=k.split(':'),sl='';if(a[0]==='('){sl='s';a=a.slice(1)}if(k.endsWith(')')){sl='e';a=a.replace(')','');d=d&&d.replace(')','')}
  d=+(d||1);const tied=a.endsWith('~'),st=a.endsWith("'");if(tied||st)a=a.slice(0,-1);if(a==='r')return[{d:-d}];
  const ms=CH[a]||a.split('+').map(midi),p=ps.find(p=>(!h||POS[p].h===h)&&ms.every(m=>POS[p].n[m]));return stack(p,ms,d).map(n=>({...n,...(tied?{tied:1}:{}),...(st?{st:1}:{}),...(sl?{sl}:{})}))});if(dyn)out.dyn=dyn;return out};
-const tune=(ps,t,o={})=>({m:4,...o,bars:t.split('|').map(b=>{const[a,l]=b.split('&'),notes=part(ps,a),f=notes.find(n=>n.p);notes.forEach(n=>{if(!n.h)n.h=f.h});return{dyn:notes.dyn,p:f.p,h:f.h,notes,...(l?{low:part(ps,l,'L')}:{}),mix:new Set(notes.map(n=>n.h)).size>1}})});
+const tune=(ps,t,o={})=>({m:4,...o,bars:t.split('|').map(b=>{const[a,l]=b.split('&'),notes=part(ps,a),f=notes.find(n=>n.p);notes.forEach(n=>{if(!n.h)n.h=f.h});return{dyn:notes.dyn,p:f.p,h:f.h,notes,...(l?{low:Object.assign(part(ps,l,'L').map(n=>n.h?n:{...n,h:'L'}))}:{}),mix:new Set(notes.map(n=>n.h)).size>1}})});
 const real=n=>n.d>0&&!n.tied;
 const N=(p,m,d)=>({m,d,h:POS[p].h,f:POS[p].n[m],p});
 const byF=(p,f)=>+Object.keys(POS[p].n).find(m=>POS[p].n[m]===+f);
@@ -743,7 +769,7 @@ function waitPlay(mel,o){const ns=flat(mel),two=isDuo(mel),v=drawScore($('score'
 const bpm=()=>les&&les.tempo||P.set.bpm;
 /* The band: soft bass, chords and brushes. '-' is a silent bar, C.G7 is two chords in one bar */
 let bandNode=null;const stopBand=()=>{if(bandNode){try{bandNode.gain.value=0;bandNode.disconnect()}catch(e){}bandNode=null}};
-const BC={C:[36,[60,64,67]],G7:[43,[59,62,65]],F:[41,[60,65,69]],G:[43,[59,62,67]],D7:[38,[60,62,66]],C7:[36,[58,64,67]],Am:[45,[60,64,69]],E7:[40,[59,62,68]]};
+const BC={C:[36,[60,64,67]],G7:[43,[59,62,65]],F:[41,[60,65,69]],G:[43,[59,62,67]],D7:[38,[60,62,66]],C7:[36,[58,64,67]],Am:[45,[60,64,69]],E7:[40,[59,62,68]],Dm:[38,[57,62,65]],A7:[45,[57,61,67]],Gm:[43,[58,62,67]]};
 const bandFor=(x,mel)=>{const ch=x.ch.split(' '),m=mel.m,ev=[],st=x.st||'beat';mel.bars.forEach((b,i)=>{const c=ch[i]||'-',cs=c.split('.');if(c==='-')return;const at=i*m,on=q=>BC[cs[cs.length>1&&q>=m/2?1:0]];
   const B=(q,n,d)=>ev.push({at:at+q,k:'b',m:n,d}),C=(q,d,g)=>on(q)[1].forEach(n=>ev.push({at:at+q,k:'c',m:n,d,g})),D=(q,g)=>ev.push({at:at+q,k:'d',g});
   if(st==='pad'||st==='soft'){B(0,on(0)[0],m);if(cs.length>1&&m===4){C(0,2,.6);C(2,2,.6);B(2,on(2)[0],2)}else C(0,m,.6);if(st==='soft')for(let q=1;q<m;q++)D(q,.35);return}
@@ -832,7 +858,7 @@ function signs(k=0,ok=0,prev=''){const all=Object.keys(SIGN),n=12;screen(true);c
  bar(op.map(q=>[SIGN[q],()=>{if(fin)return;if(q===x){fin=1;say(SIGN[x]+'.');later(()=>{if(k+1<n)signs(k+1,ok+(bad?0:1),x);else{$('card').innerHTML=`<h2>${ok+(bad?0:1)} of ${n} on the first try</h2><p>You will meet these signs in every melody from now on. Whisper soft, say loud.</p>`;cue('Signs learned');say('');bar([['Again',()=>go(step)],['Continue',()=>nextStep(),'go']])}},800)}else{bad=1;say('Not that one. Look again.')}}]));[...$('bar').children].forEach(b=>b.style.flex='1 1 40%');micLine()}
 
 /* Theory: this lesson's questions, then two notes to name from everything learned so far */
-function quizSet(){const qs=les.qz.map(q=>({q:q[0],f:q[1],a:q[2]})),ls=LES.filter(l=>l.id<=les.id),ns=pool(ls).filter(n=>!isB(n.m)&&!/^(MG|E\d|EG|EL|C[RSABC])$/.test(n.p));let last=0;
+function quizSet(){const qs=les.qz.map(q=>({q:q[0],f:q[1],a:q[2]})),ls=LES.filter(l=>l.id<=les.id),ns=pool(ls).filter(n=>!isB(n.m)&&!/^(MG|E\d|EG|EL|C[RSABC]|H[CFGK]|LQ)$/.test(n.p));let last=0;
  for(let i=0;i<2&&ns.length>2;i++){const n=pick(ns,last);last=n.m;const L=nm(n.m),w=[...LET].filter(x=>x!==L&&Math.min((LET.indexOf(x)-LET.indexOf(L)+7)%7,(LET.indexOf(L)-LET.indexOf(x)+7)%7)<=2).sort(()=>Math.random()-.5).slice(0,3);qs.push({q:'Name this note.',n,a:[L,...w]})}return qs}
 function quiz(k=0,ok=0,qs=quizSet()){const n=qs.length;if(k>=n){screen(true);$('card').innerHTML=`<h2>${ok} of ${n} on the first try</h2><p>${ok===n?'You know this well.':'Fine. These ideas come back in the next lessons.'}</p>`;cue('Theory done');say('');bar([['Again',()=>go(step)],['Hear the piece',()=>nextStep(),'go']]);return}
  const x=qs[k];let bad=0,fin=0;screen(true);cue('Theory',`${k+1} of ${n}.`);say('');$('card').innerHTML='<div class="fig"></div><h2></h2>';$('card').children[1].textContent=x.q;
