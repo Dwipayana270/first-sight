@@ -6,4 +6,4 @@ A piano course for adult beginners, made for the phone: https://dwipayana270.git
 
 On iPhone, open the page in the free MIDIWeb app and connect the keyboard with a USB cable.
 
-The earlier sight-reading version is kept under the tag `sight-reading-v1`.
+The earlier sight-reading version is kept in the history at commit `a405a95`.
