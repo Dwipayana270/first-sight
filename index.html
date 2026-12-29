@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>First Sight</title>
-<meta name="claude:search" content="A mobile piano course for adult beginners, in the order of a classic adult method book. 39 lessons go from finger numbers and middle C to chords, G position, scales, keys, easy Für Elise and an easy Chopin prelude. Each lesson has a short explanation, a finger warm-up, a theory quiz, a real piece scored against a metronome, and one new melody for sight-reading. The page reads a real keyboard through a MIDI cable or the microphone and checks notes and timing. Deep blue night look with a moonlit rice terrace.">
+<meta name="claude:search" content="A mobile piano course for adult beginners, in the order of a classic adult method book. 51 lessons go from finger numbers and middle C to chords, G position, scales, keys, easy Für Elise and an easy Chopin prelude. Each lesson has a short explanation, a finger warm-up, a theory quiz, a real piece scored against a metronome, and one new melody for sight-reading. The page reads a real keyboard through a MIDI cable or the microphone and checks notes and timing. Deep blue night look with a moonlit rice terrace.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1a3d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -195,7 +195,7 @@ const POS={ // hand position: midi -> finger
  MF:{h:'R',name:'Thumb on G, finger 2 over it',home:67,n:{66:2,67:1,69:2,71:3}},
  ML:{h:'L',name:'Thumb near middle C',home:55,n:{50:5,55:4,57:3,59:2,60:1}},
  F2:{h:'R',name:'Finger 2 on A',home:69,n:{69:2,70:3,72:4,74:5}},
- FL:{h:'L',name:'Little finger on F',home:53,n:{52:5,53:5,57:3,58:2,60:1}},
+ FL:{h:'L',name:'Little finger on F',home:53,n:{52:5,53:5,57:3,58:2,60:1,62:1}},
  E1:{h:'R',name:'Little finger on high E',home:69,n:{76:5,75:4,74:4,72:3,71:2,69:1}},
  E2:{h:'R',name:'Thumb on middle C',home:69,n:{60:1,64:2,69:5}},
  E3:{h:'R',name:'Thumb on E',home:64,n:{64:1,68:3,71:5}},
@@ -220,10 +220,21 @@ const POS={ // hand position: midi -> finger
  RA:{h:'R',name:'Thumb on A',home:69,n:{69:1,71:2,72:3,74:4,76:5}},
  LA:{h:'L',name:'Thumb on low E',home:45,n:{45:5,47:4,48:3,50:2,52:1}},
  RD:{h:'R',name:'Thumb on D',home:62,n:{62:1,64:2,66:3,67:4,69:5}}};
-Object.assign(POS,{RE:{h:'R',name:'Thumb on G',home:67,n:{67:1,69:1,71:2,72:3,74:4,76:5}}});
+Object.assign(POS,{MB:{h:'R',name:'Finger 3 on G',home:67,n:{64:1,67:3}},
+ W1:{h:'R',name:'Thumb on middle C',home:60,n:{60:1,62:1,64:1,65:1,67:3,69:5,71:5,72:5}},W2:{h:'L',name:'Little finger on low C',home:48,n:{48:5,50:5,52:5,53:5,55:3,57:1,59:1,60:1}},
+ OC:{h:'R',name:'Thumb on middle C',home:60,n:{60:1,62:1,64:2,67:3,69:4,72:5}},OE:{h:'R',name:'Finger 3 on G',home:72,n:{67:3,71:4,72:5}},
+ YD:{h:'R',name:'Finger 2 on G',home:67,n:{62:1,66:1,67:2,69:3,71:4,72:5}},YE:{h:'R',name:'Thumb on D',home:67,n:{62:1,64:2,66:3,67:4}},
+ HA:{h:'R',name:'Little finger on high D',home:74,n:{74:5,73:4,72:3,71:2,70:1}},HB:{h:'R',name:'Little finger on B flat',home:69,n:{70:5,69:4,68:3,67:2,65:1}},HD:{h:'R',name:'Thumb on D',home:62,n:{62:1,64:2,65:3}},
+ BR:{h:'R',name:'Thumb on middle C, hand open',home:60,n:{60:1,64:2,67:3,69:4,70:5}},BF:{h:'R',name:'Thumb on F',home:65,n:{65:1,69:2,72:4,74:5}},BG:{h:'R',name:'Thumb on G',home:67,n:{67:1,71:2,74:4}},BT:{h:'R',name:'Thumb on G',home:72,n:{67:1,70:3,71:4,72:5}},
+ G1:{h:'R',name:'Thumb on G',home:67,n:{67:1,69:2,71:3}},G3:{h:'L',name:'Thumb on G',home:55,n:{55:1,54:2,52:3}},
+ GB:{h:'R',name:'Thumb on G',home:67,n:{67:1,70:2,72:3,73:4,74:5}},
+ F1:{h:'R',name:'Thumb on F',home:65,n:{65:1,67:2,69:3,70:4}},FT:{h:'R',name:'Thumb on high C',home:77,n:{72:1,74:2,76:3,77:4}},DH:{h:'R',name:'Thumb on F',home:65,n:{64:2,65:1}},DB:{h:'R',name:'Finger 2 on A',home:69,n:{69:2,71:3}},DF:{h:'R',name:'Finger 2 on A',home:65,n:{69:2,67:1,65:2}},
+ CU:{h:'R',name:'Thumb on middle C',home:60,n:{60:1,65:3,69:5}},CV:{h:'R',name:'Finger 4 on high C',home:65,n:{65:2,67:1,69:2,70:3,72:4,74:5}},FM:{h:'L',name:'Little finger on the low F',home:41,n:{40:5,41:5,45:3,46:2,48:1}},
+ BD:{h:'R',name:'Thumb on middle C, hand open',home:60,n:{59:1,60:1,62:2,64:2,67:3,69:4,72:5,76:3,77:4,79:5,81:5}},
+ RE:{h:'R',name:'Thumb on G',home:67,n:{67:1,69:1,71:2,72:3,74:4,76:5}}});
 /* Hanon-like patterns: U and V go up (right, left), D and E come down */
 {const W=[];for(let m=48;m<=79;m++)if([0,2,4,5,7,9,11].includes(m%12))W.push(m);const at=(m,ds,h,fs,k,t)=>{const i=W.indexOf(m),n={};if(i<0)return;ds.forEach((d,q)=>{if(W[i+d]!=null)n[W[i+d]]=fs[q]});POS[k+m]={h,name:t,home:m,n}};
- for(const m of W){at(m,[0,2,3,4,5],'R',[1,2,3,4,5],'U','Thumb on '+(m===60?'middle ':'')+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,2,3,4,5],'L',[5,4,3,2,1],'V','Little finger on '+(m===48?'low ':'')+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,-2,-3,-4,-5],'R',[5,4,3,2,1],'D','Little finger on top');at(m,[0,-2,-3,-4,-5],'L',[1,2,3,4,5],'E','Thumb on top')}}
+ for(const m of W){at(m,[0,2,3,4,5],'R',[1,2,3,4,5],'U','Thumb on '+(m===60?'middle ':'')+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,1,2,3,4],'R',[1,2,3,4,5],'K','Thumb on '+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,5],'R',[1,5],'P','Thumb on '+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,2,3,4,5],'L',[5,4,3,2,1],'V','Little finger on '+(m===48?'low ':'')+'CDEFGAB'[[0,2,4,5,7,9,11].indexOf(m%12)]);at(m,[0,-2,-3,-4,-5],'R',[5,4,3,2,1],'D','Little finger on top');at(m,[0,-2,-3,-4,-5],'L',[1,2,3,4,5],'E','Thumb on top')}}
 const letterOf=m=>{const p=m%12;if(p===10)return{i:6,s:-1,o:Math.floor(m/12)-1};let i=SEMI.indexOf(p),s=0;if(i<0){i=SEMI.indexOf(p-1);s=1}return{i,s,o:Math.floor(m/12)-1}};
 const dn=m=>{const l=letterOf(m);return l.o*7+l.i};
 const nm=m=>{const l=letterOf(m);return LET[l.i]+(l.s>0?'♯':l.s<0?'♭':'')};
@@ -233,7 +244,7 @@ const Q=[1,1,1,1], HALF=[Q,[2,2],[1,1,2],[2,1,1]], ALL4=[...HALF,[4]], W3=[[1,1,
 
 /* ---------- The course ---------- */
 /* p: hand positions, set: notes to find, nw: new notes, feel: warm-ups, qz: theory, pc: the piece, sr: rules for the new melody at the end */
-const UNITS=['Right hand in C position','Left hand in C position','Both hands together','First chords','G position','Middle C position','Beyond five fingers','Scales and keys','Classical finale'];
+const UNITS=['Right hand in C position','Left hand in C position','Both hands together','First chords','G position','Middle C position','Beyond five fingers','The key of C major','The key of G major','The key of F major','Minor keys and classics'];
 const B2=['RC','LC'],BX=['RC','LX'],GG=['RG','GY'];
 const LES=[
 {k:'e1',u:0,t:'Before you play',i:'Sit well, loosen up and learn the key names.',p:['RC'],set:0,nw:[],iv:[0,1],bars:2,names:1,c:[
@@ -424,25 +435,65 @@ const LES=[
  ['Fermata','This sign says: hold the note longer, about twice its length. The beat waits for you. Here it is only at the very end.','t0:D4 D4 C4^:2']],
  feel:['C4 G4 A4 G4|F4 E4 D4 C4','C:2 F:2|C:2 G7:2'],qz:[['What does this sign mean?','t0:C4^:4',['Hold it longer','Play it short','Play it again']],['D.C. al Fine: where do you go first?',null,['Back to the start','To the end','One bar back']],['Where do you stop?',null,['At Fine','At D.C.','At the first bar']]],
  pc:{t:'Twinkle, Twinkle, Little Star',by:'French tune, used by Mozart',dc:1,grand:1,pg:[[['RT','LX'],'f! C4 C4 G4 G4 & C:4|A4 A4 G4:2 & F:2 C:2|F4 F4 E4 E4 & F:2 C:2|D4 D4 C4^:2 & G7:2 C:2'],[['RT','LX'],'p! G4 G4 F4 F4 & C:2 F:2|E4 E4 D4:2 & C:2 G7:2|<! G4 G4 F4 F4 & C:2 F:2|E4 E4 D4:2 & C:2 G7:2']],ord:[0,1,0],ch:'C F.C F.C G7.C C.F C.G7 C.F C.G7'},sr:{p:B2,dyn:1}},
-{k:'a25',u:6,t:'Staccato',i:'Very short notes, same steady beat.',signs:1,p:['RS','LX'],set:0,nw:[],iv:[0,1,2],bars:4,r:[Q,Q,[1,1,2]],grand:1,c:[
+{k:'f1',u:6,t:'6ths',i:'Stretch one key past the hand.',p:['RG','LC'],wp:['RE','MB','P60','P62','P64','P65','LX'],set:0,nw:[],iv:[0,1,2,3,4],bars:4,m:3,r:W3,rd:3,grand:1,see:[4,5],sp:['W1','W2'],c:[
+ ['A 6th skips four keys','From G up to E. Open the hand a little: thumb on G, little finger on E. On the staff one note is on a line and the other in a space.','t:@RE G4 E5 G4 E5'],
+ ['Slide along in 6ths','Keep the shape of the hand and move it to the next key. Read only the lowest note: the top one follows.','t:@P60 C4+A4 @P62 D4+B4 @P64 E4+C5 @P65 F4+D5'],
+ ['Let the arm help','Do not hold the stretch when you do not need it. Open, play, relax.',null]],
+ feel:['@RE G4 E5 G4|@RE E5 D5 C5','@P60 C4+A4 @P62 D4+B4 @P64 E4+C5|@P62 D4+B4 @P60 C4+A4:2'],fm:3,qz:[['What is this distance?','t:@RE G4 E5',['6th','5th','4th']],['How many white keys do you skip in a 6th?',null,['Four','Three','Five']],['When you slide in 6ths, which note do you read?',null,['The lowest','The highest','Both, one by one']]],
+ pc:{t:'My Bonnie',by:'Traditional Scottish',m:3,grand:1,pg:[[['RE','MB','LX'],'r r G4|E5 D5 C5 & C:3|D5 C5 A4 & F:3|@MB G4 E4:2 & C:3'],[['RE','MB','LX'],'r r G4 & C:3|E5 D5 C5 & C:3|C5 B4 C5 & C:3|D5:3 & G7:3'],[['RE','MB','LX'],'r r G4 & G7:3|E5 D5 C5 & C:3|D5 C5 A4 & F:3|@MB G4 E4:2 & C:3'],[['RE','RG','MB','LX'],'r r G4 & C:3|@RG A4 D5 C5 & F:3|@RG B4 A4 B4 & G7:3|@RG C5:3 & C:3']],ch:'- C F C C C C G7 G7 C F C C F G7 C'},sr:{p:['RG','LC']}},
+{k:'f2',u:6,t:'7ths and octaves',i:'The widest shapes of one hand.',p:['RC','LC'],wp:['OC','OE','W1','LX'],set:0,nw:[],iv:[0,1,2,3,4],bars:4,m:3,r:W3,rd:3,grand:1,see:[5,6,7],sp:['W1','W2'],c:[
+ ['7ths','A 7th skips five white keys: line to line or space to space, but very wide.','t0:@W1 C4 B4 C4 B4'],
+ ['Octaves','An octave skips six white keys and gives the same letter again. Fingers 1 and 5, with a loose wrist.','t0:@OC C4 C5 C4 C5'],
+ ['Jump without looking','Feel the width of the octave before you play it. Your hand will remember it.',null]],
+ feel:['@OC C4 C5 C4|@OC C5 A4 G4','@OC C4:2 C5|@OC A4 G4 E4'],fm:3,qz:[['What is this distance?','t0:@OC C4 C5',['Octave','7th','6th']],['What is this distance?','t0:@W1 C4 B4',['7th','Octave','6th']],['Two notes an octave apart have...',null,['The same letter name','The same sound','The same line']]],
+ pc:{t:'Take Me Out to the Ball Game',by:'Von Tilzer, opening, with a short ending added',m:3,grand:1,pg:[[['OC','OE','LX'],'C4:2 C5 & C:3|A4 G4 E4 & C:3|G4:3 & C:3|D4:3 & G7:3'],[['OC','OE','LX'],'C4:2 C5 & C:3|A4 G4 E4 & C:3|G4:3 & G7:3|G4:2 r & G7:3'],[['OC','OE','LX'],'C4:2 C5 & C:3|A4 G4 E4 & C:3|G4:3 & C:3|D4:3 & G7:3'],[['OC','OE','LX'],'C4:2 C5 & C:3|A4 G4 E4 & C:3|@OE G4:2 B4 & G7:3|@OE C5:3 & C:3']],ch:'C C C G7 C C G7 G7 C C C G7 C C G7 C'},sr:{p:B2}},
+{k:'f3',u:6,t:'2/4 time',i:'Two beats, like marching.',p:GG,wp:['YD','YE','GY'],set:0,nw:[],iv:[0,1,2],bars:4,m:2,r:[[1,1],[.5,.5,1],[.5,.5,.5,.5]],rd:2,rhy:1,grand:1,key:1,c:[
+ ['Two beats in a bar','The top number is 2. Count ONE, two, ONE, two, like left and right feet.','r2:.5 .5 1'],
+ ['When the time changes','A piece can change its time in the middle. The beat keeps the same speed. Only the number of beats in each bar is new.',null]],
+ feel:['G4:.5 G4:.5 A4:.5 B4:.5|G4:.5 B4:.5 A4:.5 D4:.5','@YE F#4:.5 D4:.5 E4:.5 F#4:.5|@YE G4 G4'],fm:2,qz:[['How many beats are in one bar of 2/4?',null,['Two','Four','Three']],['What fills one bar of 2/4?',null,['Four eighth notes','Four quarter notes','One whole note']],['Which beat is stronger?',null,['One','Two']]],
+ pc:{t:'Yankee Doodle',by:'Traditional American, verse',key:1,m:2,grand:1,ord:[0,1,0,1],pg:[[['YD','YE','GY'],'G4:.5 G4:.5 A4:.5 B4:.5 & G:2|G4:.5 B4:.5 A4:.5 D4:.5 & G:1 D7:1|G4:.5 G4:.5 A4:.5 B4:.5 & G:2|G4 F#4 & D7:2'],[['YD','YE','GY'],'G4:.5 G4:.5 A4:.5 B4:.5 & G:2|C5:.5 B4:.5 A4:.5 G4:.5 & CG:2|@YE F#4:.5 D4:.5 E4:.5 F#4:.5 & D7:2|@YE G4 G4 & G:2']],ch:'G G.D7 G D7 G C D7 G'},sr:{p:['RG','GL'],ton:7}},
+{k:'a25',u:6,t:'Staccato',i:'Very short notes, same steady beat.',signs:1,sg:['p','mp','mf','f','<','>','.','('],p:['RS','LX'],set:0,nw:[],iv:[0,1,2],bars:4,r:[Q,Q,[1,1,2]],grand:1,c:[
  ['A dot means short','A dot above or below a note is staccato. Let the key go at once. The beat stays the same.',"t:D4' F4' E4' D4'"],
  ['Short is not fast','After a short note there is silence until the next beat. Compare it with a slur, where nothing is silent.',"t:(D4 E4 F4 G4)|D4' E4' F4' G4'"]],
  feel:["D4' F4' E4' D4'|G4:4",'(D4 E4 F4 G4)|A4:4'],qz:[['How do you play this note?','sg:.',['Short','Loud','Long']],['How do you play these notes?','sg:(',['Smoothly','Short','Softly']],['Staccato changes...',null,['The length, not the beat','The beat','The finger']]],
  pc:{t:'Can-Can',by:'Offenbach',grand:1,pg:[[['RS','LX'],"f! C4:4 & C:4|D4' F4' E4' D4' & G7:4|G4:2 G4:2 & C:4|G4' A4' E4' F4' & C:4"],[['RS','LX'],"D4:2 D4:2 & G7:4|D4' F4' E4' D4' & G7:4|G4' F4' E4' D4' & G7:4|C4:4 & C:4"]],ch:'C G7 C C G7 G7 G7 C',dot:1},sr:{p:B2,touch:1}},
 
+{k:'f4',u:6,t:'Half steps, whole steps and flats',i:'The smallest distances on the piano.',p:['RC'],wp:['RC','RG','HA','HB','HD','LN'],set:0,nw:[],iv:[0,1],bars:4,r:HALF,grand:1,c:[
+ ['Half step','From any key to the very next key, black or white. E to F is a half step. So is C to C sharp.','t0:@HA C5 C#5 D5 C#5'],
+ ['Whole step','Two half steps. C to D is a whole step, because C sharp lies between them.','t:C4 D4 E4 D4'],
+ ['Flat','A flat means the next key to the left. A sharp, flat or natural sign counts until the end of its bar.','t0:@HB Bb4 A4 Bb4 A4'],
+ ['Tetrachord','Four neighbouring letters: whole step, whole step, half step. Two tetrachords make a major scale.','t:C4 D4 E4 F4|@RG G4 A4 B4 C5']],
+ feel:['C4 D4 E4 F4|@RG G4 A4 B4 C5','@HA D5 C#5 C5 B4|@HB Bb4:2 A4:2'],qz:[['How far is E to F?',null,['A half step','A whole step','A 3rd']],['What does a flat do?',null,['Goes to the next key left','Goes to the next key right','Makes it softer']],['A tetrachord moves...',null,['Whole, whole, half','Half, whole, whole','Whole, half, whole']]],
+ pc:{t:'Habanera',by:'Bizet, freely simplified. The tune falls by half steps',grand:1,pg:[[['HA','HB','HD','LN'],'@HA D5 C#5 C5 B4 & D3+A3:4|@HB Bb4:2 A4:2 & D3+A3:4|@HB A4 G#4 G4 F4 & D3+A3:4|@HD E4 F4 E4 D4 & D3+A3:4'],[['HA','HB','HD','LN'],'@HA D5 C#5 C5 B4 & D3+A3:4|@HB Bb4:2 A4:2 & D3+A3:4|@HB A4 G#4 G4 F4 & D3+A3:4|@HD E4:2 D4:2 & D3+A3:4']],ch:'Dm Dm Dm Dm Dm Dm Dm Dm',st:'soft'},sr:{p:B2,iv:[0,1,2]}},
 {k:'a26',u:7,t:'The C major scale',i:'The thumb passes under.',p:['S1','S2'],wp:['S1','S2','LC','T2'],set:0,nw:[],iv:[0,1],bars:4,r:HALF,c:[
  ['Eight notes, five fingers','After finger 3 on E the thumb passes under the hand to F. Then you have enough fingers to reach high C.','t:C4 D4 E4 F4|G4 A4 B4 C5'],
  ['Coming down','After the thumb on F, finger 3 crosses over to E. Keep the wrist quiet.','t:C5 B4 A4 G4|F4 E4 D4 C4'],
  ['Whole and half steps','A major scale goes whole, whole, half, whole, whole, whole, half. The half steps are E to F and B to C.',null]],
  feel:['C4 D4 E4 F4|G4 A4 B4 C5','C5 B4 A4 G4|F4 E4 D4 C4','C3 D3 E3 F3|G3 A3 B3 C4'],qz:[['Which finger plays F going up?',null,['1, passing under','4','5']],['Where are the half steps in C major?',null,['E to F and B to C','C to D and G to A','F to G and A to B']],['A scale moves by...',null,['Steps','Skips','Fifths']]],
  pc:{t:'Joy to the World',by:'Mason, a scale coming down',grand:1,pg:[[['S2','S1','LC'],'C5:2 B4:1.5 A4:.5 & C3:4|G4:3 F4 & G3:4|E4:2 D4:2 & C3:2 G3:2|C4:3 G4 & C3:4'],[['S2','S1','LC'],'A4:3 A4 & F3:4|B4:3 B4 & G3:4|C5:4 & C3:4|C5~:4 & C3~:4']],ch:'C G7 C.G7 C F G7 C C'},sr:{p:['RG'],set:0}},
-{k:'a27',u:7,t:'The key of F major',i:'One flat: every B is B flat.',p:['RF','FL'],wp:['RF','F2','FL'],set:0,nw:[70,58],iv:[0,1,2],bars:4,r:EI,grand:1,key:-1,fs:['FF','C7','FF','C7'],c:[
- ['A flat goes down','A flat means the next key to the left. B flat is the black key left of B. One flat after the clef makes every B flat.','t:F4 A4 Bb4 C5'],
- ['F and C7 chords','F: fingers 5, 3 and 1 on F, A and C. For C7, finger 5 steps down to E and finger 2 plays B flat.','keys:53,57,60'],
- ['The hand turns','For the top D, finger 4 takes C and the little finger reaches D. Then turn back.','t:@F2 C5 D5:.5 C5:.5 A4:2']],
- feel:['F4 G4 A4 Bb4|C5:4','FF:2 C7:2|FF:4'],qz:[['What does a flat do?',null,['Goes to the next key down','Goes to the next key up','Makes it softer']],['One flat at the start means every...',null,['B is flat','F is flat','E is flat']],['Which chord is F, A, C?',null,['F','C7','G']]],
- pc:{t:'Long, Long Ago',by:'Bayly',key:-1,grand:1,pg:[[['RF','F2','FL'],'p! F4 F4:.5 G4:.5 A4 @F2 A4:.5 Bb4:.5 & FF:4|@F2 C5 D5:.5 C5:.5 A4:2 & FF:4|C5 Bb4:.5 A4:.5 G4:2 & FF:2 C7:2|Bb4 A4:.5 G4:.5 F4:2 & C7:2 FF:2'],[['RF','F2','FL'],'f! F4 F4:.5 G4:.5 A4 @F2 A4:.5 Bb4:.5 & FF:4|@F2 C5 D5:.5 C5:.5 A4:2 & FF:4|C5 Bb4:.5 A4:.5 G4:2 & FF:2 C7:2|Bb4 A4:.5 G4:.5 F4:2 & C7:2 FF:2']],ch:'F F F.C7 C7.F F F F.C7 C7.F'},sr:{p:['RF','LF'],r:HALF,ton:5}},
-{k:'a28',u:7,t:'The key of G major',i:'A real minuet, with crossings.',p:['RG','ML'],wp:['RG','MG','MF','ML'],set:0,nw:[],iv:[0,1,2],bars:4,m:3,r:[...W3,[1,.5,.5,1]],rd:3,grand:1,key:1,c:[
+{k:'f5',u:7,t:'Triads and primary chords',i:'Where C, F and G7 come from.',p:['RC','K62','K64','K65','RG'],wp:['RC','K62','K64','K65','RG','RT','LX'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,fs:['C4+E4+G4','D4+F4+A4','E4+G4+B4','F4+A4+C5','G4+B4+D5'],c:[
+ ['Root, 3rd and 5th','A triad has three notes. Start on any note, skip a key, play, skip a key, play. The lowest one gives the chord its name.','t:C4+E4+G4 @K62 D4+F4+A4 @K64 E4+G4+B4 @K65 F4+A4+C5'],
+ ['The three primary chords','Build triads on notes 1, 4 and 5 of the scale. In C major they are C, F and G. They are written I, IV and V.',null],
+ ['V7','G7 is the triad on 5 with one note more: G, B, D and F. We leave out D, so the hand hardly moves.','keys:47,53,55'],
+ ['Same notes, easier order','C, F and G7 in your left hand are these chords with the notes rearranged. This is why the hand can stay in place.','t:C:2 F:2|G7:2 C:2']],
+ feel:['C4+E4+G4:2 @K62 D4+F4+A4:2|@K64 E4+G4+B4:2 @K65 F4+A4+C5:2','C:2 F:2|G7:2 C:2'],qz:[['Which notes make a triad on D?',null,['D, F, A','D, E, F','D, G, B']],['What is IV in C major?',null,['F','G','D']],['What is V7 in C major?',null,['G7','C7','F']]],
+ pc:{t:'Michael, Row the Boat Ashore',by:'Traditional',grand:1,pg:[[['RT','LX'],'r:2 C4 E4|G4:1.5 E4:.5 G4 A4 & C:4|G4:2 E4 G4 & C:4|A4:4 & F:4'],[['RT','LX'],'G4:2 E4 G4 & C:4|G4:1.5 E4:.5 F4 E4 & C:4|D4:2 C4 D4 & G7:4|E4 D4 C4:2 & C:1 G7:1 C:2']],ch:'- C C F C C G7 G7.C'},sr:{kind:'acc',fs:0,p:B2,r:HALF}},
+{k:'f6',u:7,t:'The 12-bar blues',i:'Three chords, twelve bars, thousands of songs.',p:BX,wp:['BR','BF','BG','BT','LX'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,c:[
+ ['The plan','Four bars of I, two of IV, two of I, one of V7, one of IV, two of I. In C: C C C C, F F, C C, G7, F, C C.',null],
+ ['An open hand','Fingers 1, 2, 3, 4 and 5 lie on C, E, G, A and B flat. This is wider than five neighbouring keys.','keys@BR:60,64,67,69,70'],
+ ['Natural sign','It cancels a sharp or flat. In bar 11 B flat is followed by B natural, one half step higher.','t:@BT G4 Bb4 B4 C5'],
+ ['ff','ff is fortissimo: very loud.','sg:ff']],
+ feel:['@BR C4 E4 G4 A4|@BR Bb4 A4 G4 E4','@BF F4 A4 C5 D5|@BT G4 Bb4 B4 C5'],qz:[['How many bars of I start the blues?',null,['Four','Two','Eight']],['Which chord is in bars 5 and 6 in C?',null,['F','G7','C']],['What does this sign mean?','sg:ff',['Very loud','Loud','Very soft']]],
+ pc:{t:'Twelve-Bar Walk',by:'A blues written for this course',grand:1,pg:[[['BR','BF','BG','BT','LX'],'f! C4 E4 G4 A4 & C:4|Bb4 A4 G4 E4 & C:4|C4 E4 G4 A4 & C:4|Bb4 A4 G4:2 & C:4'],[['BR','BF','BG','BT','LX'],'@BF F4 A4 C5 D5 & F:4|@BF C5:2 A4:2 & F:4|C4 E4 G4 A4 & C:4|Bb4 A4 G4:2 & C:4'],[['BR','BF','BG','BT','LX'],'@BG G4 B4 D5 B4 & G7:4|@BF F4 A4 C5 A4 & F:4|<! @BT G4 Bb4 B4 C5 & C:4|ff! @BT C5:4 & C:4']],ch:'C C C C F F C C G7 F C C'},sr:{kind:'acc'}},
+
+{k:'f7',u:8,t:'The G major scale',i:'One sharp, and hands in opposite directions.',p:['RG'],wp:['G1','MG','RG','GL','G3','GY'],set:0,nw:[],iv:[0,1],bars:4,r:HALF,grand:1,key:1,c:[
+ ['The same steps, from G','Whole, whole, half, whole, whole, whole, half. To keep this pattern F must become F sharp. That is why G major has one sharp.','t:@G1 G4 A4 B4 @MG C5|@MG D5 E5 F#5 G5'],
+ ['Fingers','Same as C major: 1, 2, 3, thumb under, 1, 2, 3, 4, 5.','keys@G1:67,69,71,72,74,76,78,79'],
+ ['Contrary motion','Right hand up, left hand down, then back. Both hands use the same fingers at the same time, so it feels easier than it looks.','t:@G1 G4 A4 B4 @MG C5 & @G3 G3 F#3 E3 @GL D3'],
+ ['Primary chords in G','I is G, IV is C and V7 is D7.','t:G:2 CG:2|D7:2 G:2']],
+ feel:['@G1 G4 A4 B4 @MG C5|@MG D5 E5 F#5 G5','@MG G5 F#5 E5 D5|@MG C5 @G1 B4 A4 G4','@G1 G4 A4 B4 @MG C5 & @G3 G3 F#3 E3 @GL D3|@MG D5 E5 F#5 G5 & @GL C3 B2 A2 G2'],qz:[['Which note is sharp in G major?',null,['F','C','G']],['Contrary motion means the hands...',null,['Move in opposite directions','Move together upward','Take turns']],['What is IV in G major?',null,['C','D7','F']]],
+ pc:{t:'The First Noel',by:'Traditional English, verse',key:1,m:3,grand:1,pg:[[['RG','MG','GY'],'r r B4:.5 A4:.5|G4:1.5 A4:.5 B4:.5 @MG C5:.5 & G:3|@MG D5:2 E5:.5 F#5:.5 & G:3'],[['RG','MG','GY'],'@MG G5 F#5 E5 & CG:3|@MG D5:2 E5:.5 F#5:.5 & G:3|@MG G5 F#5 E5 & CG:3'],[['RG','MG','GY'],'@MG D5 E5 F#5 & D7:3|@MG G5 D5 C5 & G:2 D7:1|B4:3 & G:3']],ch:'- G G C G C D7 G G',st:'soft'},sr:{p:['RG','GL'],ton:7,iv:[0,1,2]}},
+{k:'a28',u:8,t:'The key of G major',i:'A real minuet, with crossings.',p:['RG','ML'],wp:['RG','MG','MF','ML'],set:0,nw:[],iv:[0,1,2],bars:4,m:3,r:[...W3,[1,.5,.5,1]],rd:3,grand:1,key:1,c:[
  ['Three hand places','First thumb on G. Then the thumb jumps to high C, so you can climb to F sharp and G. Then finger 2 crosses over the thumb to F sharp.','t3:@MG E5 C5:.5 D5:.5 E5:.5 F#5:.5|@MG G5 G4 G4'],
  ['Cross over','G with the thumb, F sharp with finger 2 just beside it.','t3:@MF F#4 G4:.5 A4:.5 B4:.5 G4:.5|@MF A4:3'],
  ['Work in small pieces','Four bars a day is enough. Learn each hand alone, then join them.',null]],
@@ -452,8 +503,46 @@ const LES=[
   [['RG','MG','MF','ML'],'C5 D5:.5 C5:.5 B4:.5 A4:.5 & A3:3|B4 C5:.5 B4:.5 A4:.5 G4:.5 & G3:3|@MF F#4 G4:.5 A4:.5 B4:.5 G4:.5 & D3:3|@MF A4:3 & D3:3'],
   [['RG','MG','MF','ML'],'D5 G4:.5 A4:.5 B4:.5 C5:.5 & G3:3|D5 G4 G4 & B3:3|@MG E5 C5:.5 D5:.5 E5:.5 F#5:.5 & C4:3|@MG G5 G4 G4 & B3:3'],
   [['RG','MG','MF','ML'],'C5 D5:.5 C5:.5 B4:.5 A4:.5 & A3:3|B4 C5:.5 B4:.5 A4:.5 G4:.5 & G3:3|@MF A4 B4:.5 A4:.5 G4:.5 F#4:.5 & D3:3|@MF G4:3 & G3:3']],ch:'G G C G Am G D7 D7 G G C G Am G D7 G',st:'soft'},sr:{p:['RG','GL'],ton:7,r:W3}},
+{k:'f8',u:8,t:'Syncopation',i:'Notes that arrive between the beats.',p:['RG','GL'],wp:['RG','RE','GL'],set:0,nw:[],iv:[0,1,2],bars:4,r:[[.5,1,.5,2],[1,1,2],[.5,1,.5,1,1]],rhy:1,grand:1,key:1,c:[
+ ['Between the beats','The long note starts on "and", and holds over the next beat. Count one-AND, two-and. The surprise is on the AND.','r:.5 1 .5 2'],
+ ['Tap first','Tap the beat with your foot and clap the rhythm. Play only when it feels easy.',null]],
+ feel:['G4:.5 B4 D5:.5 D5:2','@RE E5:.5 D5 B4:.5 G4:2'],qz:[['In syncopation the important note comes...',null,['Between the beats','On beat one','After a rest']],['How do you count this rhythm?','r0:.5 1 .5',['One, and-hold, and','One, two, three','One-and, two-and']],['What must stay steady?',null,['The beat','The melody','The loudness']]],
+ pc:{t:'Off the Beat',by:'Written for this course',key:1,grand:1,pg:[[['RG','RE','GL'],'G4:.5 B4 D5:.5 D5:2 & G2+D3:4|@RE E5:.5 D5 B4:.5 G4:2 & G2+D3:4|A4:.5 B4 C5:.5 C5:2 & A2+D3:4|B4:.5 A4 B4:.5 G4:2 & G2+D3:4'],[['RG','RE','GL'],'G4:.5 B4 D5:.5 D5:2 & G2+D3:4|@RE E5:.5 D5 B4:.5 G4:2 & G2+D3:4|A4:.5 C5 B4:.5 A4:2 & A2+D3:4|G4:4 & G2+D3:4']],ch:'G G D7 G G G D7 G'},sr:{ton:7}},
+{k:'f9',u:8,t:'The G blues scale',i:'Question, answer, and your own ideas.',p:['GB'],wp:['GB','GL'],set:0,nw:[],iv:[0,1],bars:4,r:HALF,grand:1,jam:1,c:[
+ ['Five notes to play with','G, B flat, C, C sharp and D, fingers 1 to 5. The full blues scale also has F. Anything you play with these notes sounds like blues.','keys:67,70,72,73,74'],
+ ['Call and response','One player asks, the other answers. The answer can copy the question, turn it around, or be something new.',null],
+ ['Rules for inventing','Use few notes. Leave silence. Repeat something you like. End on G.',null]],
+ feel:['G4 Bb4 C5 C#5|D5:4','D5 C#5 C5 Bb4|G4:4'],qz:[['Which note is home here?',null,['G','C','D']],['In call and response, the answer is...',null,['Your own reply','Always the same','Silence']],['A good beginning for improvising?',null,['Few notes and silence','As many notes as possible','Only fast notes']]],
+ pc:{t:'Question and Answer Blues',by:'Written for this course',grand:1,pg:[[['GB','GL'],'G4 Bb4 C5:2 & G2+D3:4|D5 C5 Bb4 G4 & G2+D3:4|G4 Bb4 C5 C#5 & G2+D3:4|D5:4 & G2+D3:4'],[['GB','GL'],'C5 C5 Bb4:2 & G2+C3:4|C5 Bb4 G4:2 & G2+C3:4|G4 Bb4 C5:2 & G2+D3:4|D5 C5 Bb4 G4 & G2+D3:4'],[['GB','GL'],'D5:2 C#5 C5 & A2+D3:4|C5 Bb4 G4:2 & G2+C3:4|G4 Bb4 C5 Bb4 & G2+D3:4|G4:4 & G2+D3:4']],ch:'G G G G C C G G D7 C G G'},sr:{p:['RG','GL'],iv:[0,1,2]}},
 
-{k:'a29',u:8,t:'A minor and Für Elise',i:'The darker partner of C major.',p:['RA','LA'],wp:['E1','E2','E3','E4','EL','EG','RA','LA'],set:0,nw:[76],iv:[0,1,2],bars:4,r:HALF,grand:1,c:[
+{k:'a27',u:9,t:'The key of F major',i:'One flat: every B is B flat.',p:['RF','FL'],wp:['RF','F2','FL'],set:0,nw:[70,58],iv:[0,1,2],bars:4,r:EI,grand:1,key:-1,fs:['FF','C7','FF','C7'],c:[
+ ['A flat goes down','A flat means the next key to the left. B flat is the black key left of B. One flat after the clef makes every B flat.','t:F4 A4 Bb4 C5'],
+ ['F and C7 chords','F: fingers 5, 3 and 1 on F, A and C. For C7, finger 5 steps down to E and finger 2 plays B flat.','keys:53,57,60'],
+ ['Change fingers on one note','A is played twice in bar 1: first with finger 3, then with finger 2. The change moves your hand up, ready for the high notes.','t:F4 G4 A4 @F2 A4'],
+ ['The hand turns','For the top D, finger 4 takes C and the little finger reaches D. Then turn back.','t:@F2 C5 D5:.5 C5:.5 A4:2']],
+ feel:['F4 G4 A4 Bb4|C5:4','FF:2 C7:2|FF:4'],qz:[['Why change fingers on the same note?',null,['To move the hand','To play louder','To play shorter']],['One flat at the start means every...',null,['B is flat','F is flat','E is flat']],['Which chord is F, A, C?',null,['F','C7','G']]],
+ pc:{t:'Long, Long Ago',by:'Bayly',key:-1,grand:1,pg:[[['RF','F2','FL'],'p! F4 F4:.5 G4:.5 A4 @F2 A4:.5 Bb4:.5 & FF:4|@F2 C5 D5:.5 C5:.5 A4:2 & FF:4|C5 Bb4:.5 A4:.5 G4:2 & FF:2 C7:2|Bb4 A4:.5 G4:.5 F4:2 & C7:2 FF:2'],[['RF','F2','FL'],'f! F4 F4:.5 G4:.5 A4 @F2 A4:.5 Bb4:.5 & FF:4|@F2 C5 D5:.5 C5:.5 A4:2 & FF:4|C5 Bb4:.5 A4:.5 G4:2 & FF:2 C7:2|Bb4 A4:.5 G4:.5 F4:2 & C7:2 FF:2']],ch:'F F F.C7 C7.F F F F.C7 C7.F'},sr:{p:['RF','LF'],r:HALF,ton:5}},
+{k:'f10',u:9,t:'The F major scale',i:'One flat, and a new fingering.',p:['RF','FL'],wp:['F1','FT','RF','F2','DH','DB','DF','FL'],set:0,nw:[],iv:[0,1],bars:4,r:HALF,grand:1,key:-1,fs:['FF','BB','C7','FF','BB'],c:[
+ ['The same steps, from F','Whole, whole, half: F, G, A, B flat. The flat keeps the pattern, so F major has one flat.','t:@F1 F4 G4 A4 Bb4|@FT C5 D5 E5 F5'],
+ ['New fingers: 1 2 3 4, 1 2 3 4','The thumb cannot sit well on B flat, so finger 4 plays it. Then the thumb passes under to C. Finger 5 is not used.','keys@F1:65,67,69,70,72,74,76,77'],
+ ['The B flat chord','From the F chord, finger 5 stays on F. Finger 2 plays B flat and the thumb reaches D.','keys@FL:53,58,62'],
+ ['Primary chords in F','I is F, IV is B flat and V7 is C7.','t:FF:2 BB:2|C7:2 FF:2']],
+ feel:['@F1 F4 G4 A4 Bb4|@FT C5 D5 E5 F5','@FT F5 E5 D5 C5|@F1 Bb4 A4 G4 F4','FF:2 BB:2|C7:2 FF:2'],qz:[['Which finger plays B flat in the F scale?',null,['4','1','5']],['What is IV in F major?',null,['B flat','C7','G']],['Which finger is not used in this scale?',null,['5','4','1']]],
+ pc:{t:'Deck the Halls',by:'Traditional Welsh',key:-1,grand:1,ord:[0,0,1,2],rpAt:0,pg:[[['RF','DH','DB','FT','F2','DF','FL'],'C5:1.5 Bb4:.5 A4 G4 & FF:4|F4 G4 A4 F4 & FF:4|G4:.5 A4:.5 Bb4:.5 G4:.5 A4:1.5 G4:.5 & C7:2 FF:2|F4 @DH E4 F4:2 & C7:2 FF:2'],[['RF','DH','DB','FT','F2','DF','FL'],'G4:1.5 A4:.5 Bb4 G4 & C7:4|A4:1.5 Bb4:.5 C5 @DF G4 & FF:4|@DB A4:.5 B4:.5 @FT C5 D5:.5 E5:.5 F5 & FF:4|@FT E5 D5 C5:2 & C7:4'],[['RF','DH','DB','FT','F2','DF','FL'],'C5:1.5 Bb4:.5 A4 G4 & FF:4|F4 G4 A4 F4 & FF:4|@F2 D5:.5 D5:.5 D5:.5 D5:.5 C5:1.5 Bb4:.5 & BB:2 FF:2|@DF A4 G4 F4:2 & C7:2 FF:2']],ch:'F F C7.F C7.F C7 F F C7 F F Bb.F C7.F'},sr:{p:['RF','LF'],ton:5,fs:0,iv:[0,1,2]}},
+{k:'f11',u:9,t:'Eighth rests and accents',i:'Half a beat of silence, and a push.',p:['RC','LC'],wp:['CU','RC','CV','FM'],set:0,nw:[],iv:[0,1,2],bars:4,r:[[1,1,1,1],[.5,-.5,1,2],[1,.5,-.5,2]],rhy:1,grand:1,key:0,c:[
+ ['Eighth rest','This sign is half a beat of silence. Say "one" on the rest and play on "and".','r:-.5 .5 1 -.5 .5 1'],
+ ['Accent','A small wedge over a note means: give this note a push. On a keyboard without touch, lean your arm and say it.','t0:F4> E4 F4> E4'],
+ ['Lower chords','The left hand plays F and C7 one octave lower, so the hands do not meet.','keys@FM:41,45,48']],
+ feel:['C4:.5 C4:.5 C4:.5 C4:.5 F4:2','@CV C5 D5:.5 C5:.5 Bb4:.5 A4:.5 G4'],qz:[['What does this sign mean?','r0:-.5',['Half a beat of silence','One beat of silence','Play short']],['What does the wedge mean?','t0:F4>:4',['Give it a push','Play it softly','Hold it longer']],['Two eighth rests are as long as...',null,['One quarter rest','One half rest','One whole rest']]],
+ pc:{t:'La Cucaracha',by:'Traditional Mexican, chorus',key:-1,grand:1,pg:[[['CU','RC','CV','FM'],'r r r:.5 C4:.5 C4:.5 C4:.5|F4>:1.5 A4> C4:.5 C4:.5 C4:.5 & Fl:4|F4>:1.5 A4>:1.5 r & Fl:4'],[['CU','RC','CV','FM'],'@RC F4 F4:.5 E4:.5 E4:.5 D4:.5 D4 & Fl:4|C4:2 r:.5 C4:.5 C4:.5 C4:.5 & Cl:4|@RC E4>:1.5 G4> C4:.5 C4:.5 C4:.5 & Cl:4'],[['CU','RC','CV','FM'],'@RC E4>:1.5 G4>:1.5 r & Cl:4|@CV C5 D5:.5 C5:.5 Bb4:.5 A4:.5 G4 & Cl:4|@CV F4:4 & Fl:4']],ch:'- F F F C7 C7 C7 C7 F'},sr:{key:0}},
+{k:'f12',u:9,t:'Bass styles and rolled chords',i:'A left hand that dances.',p:BX,wp:['BD','LX'],set:0,nw:[],iv:[0,1,2,3,4],bars:4,m:3,r:W3,rd:3,grand:1,c:[
+ ['Oom-pah-pah','The low note comes first, then the rest of the chord twice, lightly. This is the waltz bass.','t3:C3 E3+G3 E3+G3|B2 F3+G3 F3+G3'],
+ ['In four beats','In 4/4 the same idea becomes low, chord, low, chord. It is the bass of marches and ragtime.','t:C3 E3+G3 C3 E3+G3'],
+ ['Rolled chord','A wavy line means: play the notes quickly one after the other, from low to high, and hold them all.','t3:@BD C4+E4+G4+C5%:3']],
+ feel:['C3 E3+G3 E3+G3|B2 F3+G3 F3+G3','@BD C4 E4 G4|@BD G4:2 G5'],fm:3,qz:[['Which note comes first in a waltz bass?',null,['The lowest','The highest','All together']],['What does the wavy line mean?','t3:@BD C4+E4+G4+C5%:3',['Roll the notes upward','Play them short','Play them twice']],['The two chords after the bass should be...',null,['Light','Loud','Late']]],
+ pc:{t:'The Blue Danube',by:'Johann Strauss II, opening waltz, made easier',m:3,grand:1,pg:[[['BD','LX'],'C4 E4 G4 & C3 E3+G3 E3+G3|G4:2 G5 & C3 E3+G3 E3+G3|G5 r E5 & C3 E3+G3 E3+G3|E5 r C4 & C3 E3+G3 E3+G3'],[['BD','LX'],'C4 E4 G4 & C3 E3+G3 E3+G3|G4:2 G5 & C3 E3+G3 E3+G3|G5 r F5 & B2 F3+G3 F3+G3|F5 r B3 & B2 F3+G3 F3+G3'],[['BD','LX'],'B3 D4 A4 & B2 F3+G3 F3+G3|A4:2 A5 & B2 F3+G3 F3+G3|A5 r F5 & B2 F3+G3 F3+G3|F5 r B3 & B2 F3+G3 F3+G3'],[['BD','LX'],'B3 D4 A4 & B2 F3+G3 F3+G3|A4:2 A5 & B2 F3+G3 F3+G3|A5 r E5 & C3 E3+G3 E3+G3|C4+E4+G4+C5%:3 & C3:3']],ch:'C C C C C C G7 G7 G7 G7 G7 G7 G7 G7 C C'},sr:{p:B2}},
+
+{k:'a29',u:10,t:'A minor and Für Elise',i:'The darker partner of C major.',p:['RA','LA'],wp:['E1','E2','E3','E4','EL','EG','RA','LA'],set:0,nw:[76],iv:[0,1,2],bars:4,r:HALF,grand:1,c:[
  ['Minor sounds darker','A minor has no sharps or flats in its signature, like C major. Home is A. The chord is A, C and E.','t:A4 C5 E5 C5|A4:4'],
  ['High E and D sharp','E is in the top space. D sharp is the black key just left of it. Rock between them with fingers 5 and 4.','t:E5 D#5 E5 D#5'],
  ['The natural sign','After a sharp, this sign brings the note back to its white key.','t:@E1 D#5 E5 D5 C5'],
@@ -463,14 +552,14 @@ const LES=[
   [['E1','E2','E3','E4','EL','EG'],'r r @E1 E5:.5 D#5:.5|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|A4:1.5 @E2 C4:.5 E4:.5 A4:.5 & A2+E3+A3:3|B4:1.5 @E3 E4:.5 G#4:.5 B4:.5 & @EG E3+G#3+B3:3'],
   [['E1','E2','E3','E4','EL','EG'],'C5:1.5 @E3 E4:.5 @E1 E5:.5 D#5:.5 & A2+E3+A3:3|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|A4:1.5 @E2 C4:.5 E4:.5 A4:.5 & A2+E3+A3:3|B4:1.5 @E4 E4:.5 C5:.5 B4:.5 & @EG E3+G#3+B3:3'],
   [['E1','E2','E3','E4','EL','EG'],'A4:2 E5:.5 D#5:.5 & A2+E3+A3:3|E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5|B4:1.5 @E4 E4:.5 C5:.5 B4:.5 & @EG E3+G#3+B3:3|@E1 A4:3 & A2+E3+A3:3']],ch:'- - Am E7 Am - Am E7 Am - E7 Am',st:'pad'},sr:{ton:9}},
-{k:'b3',u:8,t:'The key of D minor',i:'One flat, and a darker home.',p:['LQ'],wp:['RM','LQ'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,key:-1,fs:['Dm','A7','Dm','Gm','A7'],c:[
+{k:'b3',u:10,t:'The key of D minor',i:'One flat, and a darker home.',p:['LQ'],wp:['RM','LQ'],set:0,nw:[],iv:[0,1,2],bars:4,r:HALF,grand:1,key:-1,fs:['Dm','A7','Dm','Gm','A7'],c:[
  ['Same signature as F major','One flat means F major or D minor. If the piece comes home to D, it is D minor.','t:D4 F4 A4 F4|D4:4'],
  ['The D minor chord','D, F and A: fingers 5, 3 and 1.','keys:50,53,57'],
  ['A7 leads home','Finger 5 steps down to C sharp, finger 2 plays G, and the thumb stays on A.','keys:49,55,57'],
  ['The G minor chord','Finger 5 stays on D. Finger 2 plays G and the thumb reaches up to B flat.','keys:50,55,58']],
  feel:['D4 E4 F4 G4|A4 F4 D4:2','Dm:2 A7:2|Dm:4','Dm:2 Gm:2|A7:2 Dm:2'],qz:[['Which major key shares its signature with D minor?',null,['F major','C major','G major']],['Which notes make the D minor chord?',null,['D, F, A','D, E, F','D, G, B']],['Which chord wants to go home to D minor?',null,['A7','G7','C']]],
  pc:{t:'Swan Lake theme',by:'Tchaikovsky, shortened and made easier',key:-1,grand:1,pg:[[['RM','LQ'],'A4:2 D4:.5 E4:.5 F4:.5 G4:.5 & Dm:4|A4:1.5 F4:.5 A4:1.5 F4:.5 & Dm:4|A4:1.5 D4:.5 F4 D4 & Dm:4|D4:2 G4:.5 F4:.5 E4 & Gm:2 A7:2'],[['RM','LQ'],'A4:2 D4:.5 E4:.5 F4:.5 G4:.5 & Dm:4|A4:1.5 F4:.5 A4:1.5 F4:.5 & Dm:4|A4:1.5 D4:.5 F4 E4 & Dm:2 A7:2|D4:4 & Dm:4']],ch:'Dm Dm Dm Gm.A7 Dm Dm Dm.A7 Dm',st:'soft'},sr:{p:['RM','LN'],key:-1,ton:2}},
-{k:'a30',u:8,t:'Chopin: Prelude in E minor',i:'A song over slowly falling chords.',p:['CR'],wp:['CR','CS','CA','CB','CC'],set:[69,71,72],nw:[],iv:[0,1],bars:4,r:HALF,grand:1,key:1,c:[
+{k:'a30',u:10,t:'Chopin: Prelude in E minor',i:'A song over slowly falling chords.',p:['CR'],wp:['CR','CS','CA','CB','CC'],set:[69,71,72],nw:[],iv:[0,1],bars:4,r:HALF,grand:1,key:1,c:[
  ['The right hand has almost nothing','B, C, B. It is a sigh. Hold each long note to the end and let the short one lean into the next bar.','t:B4:3 C5|B4:3 C5'],
  ['The left hand moves one finger at a time','Look for the one note that falls by a half step. The other fingers stay. This is the heart of the piece.','t:@CA G3+B3+E4:4|@CA F#3+A3+E4:2 @CA F#3+A3+D#4:2'],
  ['Real and easier','The melody and chords of bars 1 to 6 are Chopin\'s, with his repeated chords held as long ones. The last two bars are a short ending added here.',null]],
@@ -632,7 +721,7 @@ function drawScore(el,mel,o={}){if(el.id==='score')$('play').classList.toggle('g
   const yT=top,yB=top+(gr?8+gap:4)*sp;
   if(gr)s+=`<line x1="${xl}" x2="${xl}" y1="${yT}" y2="${yB}" stroke="var(--ink)" stroke-width="1.5"/><text class="mus" x="${xl-9}" y="${yB}" font-size="${yB-yT}" fill="var(--ink)" transform="translate(${(xl-9)*.62} 0) scale(.38 1)">\uE000</text>`;
   const x0=xl+((mel.pre?1:mel.time&&!k&&!o.notime?6.6:4.2)+(mel.key?1.2:0))*sp,bw=(xr-x0)/(o.fill?bs.length:Math.max(bs.length,o.fill===0?1:bs.length));
-  bs.forEach((b,bi)=>{const bx=x0+bi*bw,dyY=gr?yT+(b.low?7.6:b.h==='R'?8.9:6.4)*sp:yB+4.6*sp;if(b.dyn)s+=dynGlyph(b.dyn,bx+.2*sp,dyY,sp);if(b.cs)b.cs.forEach(([q,c])=>{const z=Math.max(14,2.1*sp);s+=`<text x="${bx+q*bw+.4*sp}" y="${Math.max(z*.8,yT-5.9*sp)}" font-family="Figtree,sans-serif" font-weight="700" font-size="${z}" fill="var(--moon)">${c}</text>`});
+  bs.forEach((b,bi)=>{if(b.blank)return;const bx=x0+bi*bw,dyY=gr?yT+(b.low?7.6:b.h==='R'?8.9:6.4)*sp:yB+4.6*sp;if(b.dyn)s+=dynGlyph(b.dyn,bx+.2*sp,dyY,sp);if(b.cs)b.cs.forEach(([q,c])=>{const z=Math.max(14,2.1*sp);s+=`<text x="${bx+q*bw+.4*sp}" y="${Math.max(z*.8,yT-5.9*sp)}" font-family="Figtree,sans-serif" font-weight="700" font-size="${z}" fill="var(--moon)">${c}</text>`});
    if(b.mark)s+=`<text x="${bx+bw-3}" y="${b.mark==='Fine'?yB+3.6*sp:yT+8.4*sp}" text-anchor="end" font-family="Newsreader,serif" font-weight="700" font-size="${Math.max(14,2*sp)}" fill="var(--off)">${b.mark}</text>`;if(b.rp)clefs.forEach(h=>[1.5,2.5].forEach(q=>s+=`<circle cx="${bx+bw-9}" cy="${yb[h]-q*sp}" r="${.24*sp+.5}" fill="var(--ink)"/>`));if(b.hair)s+=hairpin(b.hair,bx+1.5*sp,bx+bw-1.5*sp,dyY+(gr&&b.h==='R'&&b.notes.some(n=>n.sl)?.5:-.4)*sp,sp);const last=b.rp||b.mark==='Fine'||(o.roll?b.end:k*per+bi===bars.length-1),ex=bx+bw,wt=b.notes.map(n=>n.c?0:Math.pow(Math.abs(n.d),.65)),sum=wt.reduce((a,c)=>a+c,0);
    if(!mel.pre&&!o.nobar&&!mel.nobar){if(last)s+=`<line x1="${ex-4}" x2="${ex-4}" y1="${yT}" y2="${yB}" stroke="var(--ink)"/><line x1="${ex-1.2}" x2="${ex-1.2}" y1="${yT}" y2="${yB}" stroke="var(--ink)" stroke-width="3"/>`;else s+=`<line x1="${ex}" x2="${ex}" y1="${yT}" y2="${yB}" stroke="var(--ink)"/>`}
    if(gr&&!b.low&&!b.mix){const oh=b.h==='R'?'L':'R';s+=`<text class="mus" x="${bx+bw/2-.5*sp}" y="${yb[oh]-3*sp}" font-size="${4*sp}" fill="var(--soft)">${G.rw}</text>`}
@@ -662,6 +751,8 @@ function drawScore(el,mel,o={}){if(el.id==='score')$('play').classList.toggle('g
     if(n.sl==='s')slur={x:x1+hw/2,ys:[]};if(slur&&n.h===(slur.h||n.h)){slur.h=n.h;slur.ys.push(n.h==='R'?Math.max(yl+1.1*sp,up?0:yl+3.6*sp):Math.min(yh-1.1*sp,up?yh-3.6*sp:1e9));if(n.sl==='e'){const R=n.h==='R',y0=R?Math.max(...slur.ys):Math.min(...slur.ys),q=(R?1:-1),x2=x1+hw/2;s+=`<path d="M${slur.x} ${y0}C${slur.x+(x2-slur.x)*.25} ${y0+q*1.3*sp} ${x2-(x2-slur.x)*.25} ${y0+q*1.3*sp} ${x2} ${y0}" stroke="var(--soft)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;slur=null}}
     const shift=b.low||b.mix?seen[n.h]!==n.p:prevPos!==b.p+n.h;seen[n.h]=n.p;const op=n.tied?0:o.fing?o.fing(n,i,shift||(n.c&&seen.c)):1;if(!n.c)seen.c=shift;prevPos=b.p+n.h;
     const sl=n.d<4?3.5:0,row=cg.ns.length>1,m3=cg.ns.length>2&&!row,fs=row?Math.max(13,1.7*sp):m3?Math.max(11,1.75*sp):Math.max(cg.ns.length>1?13:16,1.9*sp),fg=.86*fs,fy=n.h==='R'?Math.min(Y-4*sp,yh-(up?sl:0)*sp)-(n.st&&!up?1.9:1.1)*sp-(row?0:rk*fg):Math.max(Y,yl+(up?0:sl)*sp)+(m3?.9*sp+.75*fs:Math.max(2.5*sp,.72*fs+.9*sp))+(n.st&&up?1.1*sp:0)+(row?0:(cg.ns.length-1-rk)*fg),fz=Math.max(.72*fs+1,Math.min(H-2,fy));
+    if(n.ac){const q=fz+(n.h==='R'?-1:1)*((op>0?.85*fs:0)+.9*sp),w=.8*sp;s+=`<path d="M${x1+hw/2-w} ${q-.45*sp}L${x1+hw/2+w} ${q}L${x1+hw/2-w} ${q+.45*sp}" stroke="var(--off)" stroke-width="1.8" fill="none"/>`}
+    if(n.ro&&!n.c){let q=yl+.6*sp,d='';for(let z=0;q>yh-.8*sp;z++){d+=`${z?'':`M${x1-1.1*sp} ${q}`}q${z%2?-.55*sp:.55*sp} ${-.4*sp} 0 ${-.8*sp}`;q-=.8*sp}g+=`<path d="${d}" stroke="currentColor" stroke-width="1.7" fill="none"/>`}
     if(n.fm)s+=`<text class="mus" x="${x1+hw/2-1.3*sp}" y="${Math.max(1.6*sp,fz-(op>0?.85*fs:0)-.3*sp)}" font-size="${4*sp}" fill="var(--off)">${G.fm}</text>`;
     s+=`<g data-i="${i}" class="nt">${g}</g>`;if(op>0&&n.f)s+=`<text data-f="${i}" x="${x1+hw/2+(row?(rk-(cg.ns.length-1)/2)*.72*fs:0)}" y="${fz}" text-anchor="middle" font-family="Newsreader,serif" font-weight="700" font-size="${fs}" fill="${col(n.h)}" opacity="${op}">${n.f}</text>`;
     out.push({x:x1+hw/2,y,yT:yT-2.6*sp,yB:yB+(2.6)*sp,w:Math.max(2.6*sp,24),my:Y+(n.h==='R'?(gr?3:2.7):-6.4)*sp});i++})})}
@@ -695,12 +786,12 @@ const drawHand=el=>{const f=[[46,92,-38,58,1],[84,48,-8,82,2],[116,38,0,92,3],[1
 
 /* ---------- Making music ---------- */
 /* Short notation: "E4 F4:2 | C4+E4:2 r | E4:4 & C:4". + joins notes, :2 is the length, ~ is tied from the note before, r is a rest, & adds the left hand */
-const CH={C:[48,52,55],G7:[47,53,55],F:[48,53,57],G:[43,47,50],D7:[42,48,50],CG:[43,48,52],FF:[53,57,60],C7:[52,58,60],rC:[60,64,67],rG7:[59,65,67],rF:[60,65,69],rG:[67,71,74],rD7:[66,72,74],rCG:[67,72,76],Dm:[50,53,57],A7:[49,55,57],Gm:[50,55,58]};
+const CH={C:[48,52,55],G7:[47,53,55],F:[48,53,57],G:[43,47,50],D7:[42,48,50],CG:[43,48,52],FF:[53,57,60],C7:[52,58,60],rC:[60,64,67],rG7:[59,65,67],rF:[60,65,69],rG:[67,71,74],rD7:[66,72,74],rCG:[67,72,76],Dm:[50,53,57],A7:[49,55,57],Gm:[50,55,58],BB:[53,58,62],Fl:[41,45,48],Cl:[40,46,48]};
 const midi=t=>{const m=t.match(/^([A-G])([#b]?)(\d)$/);return SEMI[LET.indexOf(m[1])]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)};
 const stack=(p,ms,d)=>ms.map((m,i)=>({...N(p,m,d),...(i?{c:1}:{})}));
 const part=(ps,t,h)=>{let dyn=null,hair=null;const all=ps;const out=t.trim().split(/\s+/).flatMap(k=>{if(k[0]==='@'){ps=[k.slice(1),...all];return[]}if(k.endsWith('!')){dyn=k.slice(0,-1);if(dyn==='<'||dyn==='>'){hair=dyn;dyn=null}return[]}let[a,d]=k.split(':'),sl='';if(a[0]==='('){sl='s';a=a.slice(1)}if(k.endsWith(')')){sl='e';a=a.replace(')','');d=d&&d.replace(')','')}
- d=+(d||1);const tied=a.endsWith('~'),st=a.endsWith("'"),fm=a.endsWith('^');if(tied||st||fm)a=a.slice(0,-1);if(a==='r')return[{d:-d}];
- const ms=CH[a]||a.split('+').map(midi),p=ps.find(p=>(!h||POS[p].h===h)&&ms.every(m=>POS[p].n[m]));return stack(p,ms,d).map(n=>({...n,...(tied?{tied:1}:{}),...(st?{st:1}:{}),...(fm&&n.m===ms[0]?{fm:1}:{}),...(sl?{sl}:{})}))});if(dyn)out.dyn=dyn;if(hair)out.hair=hair;return out};
+ d=+(d||1);const tied=a.endsWith('~'),st=a.endsWith("'"),fm=a.endsWith('^'),ac=a.endsWith('>'),ro=a.endsWith('%');if(tied||st||fm||ac||ro)a=a.slice(0,-1);if(a==='r')return[{d:-d}];
+ const ms=CH[a]||a.split('+').map(midi),p=ps.find(p=>(!h||POS[p].h===h)&&ms.every(m=>POS[p].n[m]));return stack(p,ms,d).map(n=>({...n,...(tied?{tied:1}:{}),...(st?{st:1}:{}),...(fm&&n.m===ms[0]?{fm:1}:{}),...(ac&&n.m===ms[0]?{ac:1}:{}),...(ro?{ro:1}:{}),...(sl?{sl}:{})}))});if(dyn)out.dyn=dyn;if(hair)out.hair=hair;return out};
 const tune=(ps,t,o={})=>({m:4,...o,bars:t.split('|').map(b=>{const[a,l]=b.split('&'),notes=part(ps,a),f=notes.find(n=>n.p);notes.forEach(n=>{if(!n.h)n.h=f.h});return{dyn:notes.dyn,hair:notes.hair,p:f.p,h:f.h,notes,...(l?{low:Object.assign(part(ps,l,'L').map(n=>n.h?n:{...n,h:'L'}))}:{}),mix:new Set(notes.map(n=>n.h)).size>1}})});
 const real=n=>n.d>0&&!n.tied;
 const N=(p,m,d)=>({m,d,h:POS[p].h,f:POS[p].n[m],p});
@@ -807,7 +898,7 @@ function waitPlay(mel,o){const ns=flat(mel),two=isDuo(mel),v=drawScore($('score'
    if(e){if(!got.size)gt=now;got.add(e);if(src==='midi')hit[e.i]=hit.last;if(got.size<g.length){const me=c;clearTimeout(wait);wait=setTimeout(()=>{if(over||c!==me||!got.size||got.size===g.length)return;const h=[...got],mis=g.filter(e=>!got.has(e));if(test.on&&src==='mic'){test.log.push({at:performance.now(),where:'   not heard',want:mis.map(e=>octave(e.n.m)+' ['+((ear.E&&ear.E.prof[e.n.m])||[]).join(' ')+']').join(', '),src:'heard',heard:h.map(e=>octave(e.n.m)).join('+')});ear.E.prof={}}
     if(src==='mic'&&mis.length===1){const q=mis[0].n.m;lost[q]=(lost[q]||0)+1;if(lost[q]>=3){done();say(`Your phone cannot hear ${nm(q)} well here, so I count it.`);return}}
     const one=new Set(h.map(e=>e.n.h)).size===1&&hands()&&g.filter(e=>e.n.h===h[0].n.h).length===h.length;apart(src!=='mic'&&src!=='midi'?'Play them together.':one?`Only the ${hw(h[0].n.h)} hand played. Play both together.`:`I got only ${h.map(e=>(hands()?hw(e.n.h)+' ':'')+nm(e.n.m)).join(', ')}. Play all of them together.`)},src==='mic'?750:src==='midi'?500:1800);return}
-    clearTimeout(wait);if((src==='mic'||src==='midi')&&g.length>1&&Math.abs(now-gt)>(src==='midi'?.25:.32)){apart('Right notes. Now at the same moment.');return}done();return}
+    clearTimeout(wait);if((src==='mic'||src==='midi')&&g.length>1&&Math.abs(now-gt)>(g.some(e=>e.n.ro)?.7:src==='midi'?.25:.32)){apart('Right notes. Now at the same moment.');return}done();return}
    if((src!=='midi'&&last.includes(m))||g.some(e=>e.n.m===m))return; // still ringing
    const q=g.filter(e=>!got.has(e)).sort((a,b)=>Math.abs(a.n.m-m)-Math.abs(b.n.m-m))[0]||g[0];
    if(m%12===q.n.m%12){say(where(m,q.n.m));return}
@@ -817,7 +908,7 @@ function waitPlay(mel,o){const ns=flat(mel),two=isDuo(mel),v=drawScore($('score'
 const bpm=()=>les&&les.tempo||P.set.bpm;
 /* The band: soft bass, chords and brushes. '-' is a silent bar, C.G7 is two chords in one bar */
 let bandNode=null;const stopBand=()=>{if(bandNode){try{bandNode.gain.value=0;bandNode.disconnect()}catch(e){}bandNode=null}};
-const BC={C:[36,[60,64,67]],G7:[43,[59,62,65]],F:[41,[60,65,69]],G:[43,[59,62,67]],D7:[38,[60,62,66]],C7:[36,[58,64,67]],Am:[45,[60,64,69]],E7:[40,[59,62,68]],Dm:[38,[57,62,65]],A7:[45,[57,61,67]],Gm:[43,[58,62,67]]};
+const BC={C:[36,[60,64,67]],G7:[43,[59,62,65]],F:[41,[60,65,69]],G:[43,[59,62,67]],D7:[38,[60,62,66]],C7:[36,[58,64,67]],Am:[45,[60,64,69]],E7:[40,[59,62,68]],Dm:[38,[57,62,65]],A7:[45,[57,61,67]],Gm:[43,[58,62,67]],Bb:[46,[58,62,65]]};
 const bandFor=(x,mel)=>{const ch=x.ch.split(' '),m=mel.m,ev=[],st=x.st||'beat';mel.bars.forEach((b,i)=>{const c=b.ch||ch[i]||'-',cs=c.split('.');if(c==='-')return;const at=i*m,on=q=>BC[cs[cs.length>1&&q>=m/2?1:0]];
   const B=(q,n,d)=>ev.push({at:at+q,k:'b',m:n,d}),C=(q,d,g)=>on(q)[1].forEach(n=>ev.push({at:at+q,k:'c',m:n,d,g})),D=(q,g)=>ev.push({at:at+q,k:'d',g});
   if(st==='pad'||st==='soft'){B(0,on(0)[0],m);if(cs.length>1&&m===4){C(0,2,.6);C(2,2,.6);B(2,on(2)[0],2)}else C(0,m,.6);if(st==='soft')for(let q=1;q<m;q++)D(q,.35);return}
@@ -865,7 +956,7 @@ function beatPlay(mel,o){if(P.set.input==='mic'&&P.set.lat==null){const a=$('cue
   off(m,src,at){if(!run)return null;const t=(at??ac.currentTime)-t0-lagOf(src),i=soon(t).filter(i=>ns[i].m===m).sort((a,b)=>Math.abs(t-due[a]*spb)-Math.abs(t-due[b]*spb))[0];return i==null?null:Math.round((t-due[i]*spb)*1000)},
   rel(at,m){if(!run)return;const t=at-t0-(m==null?lagOf('mic'):0);ns.forEach((n,i)=>{if((m==null||n.m===m)&&n.d>=2&&j[i]&&!ds[i]&&t>due[i]*spb+.25&&t<(due[i]+n.d*.55)*spb){ds[i]=1;short++}})},
   note(m,src,at){if(!run){start();return}const t=(at??ac.currentTime)-t0-lagOf(src);let bi=-1,bd=9;soon(t).forEach(i=>{const d=Math.abs(t-due[i]*spb);if(ns[i].m===m&&d<bd){bd=d;bi=i}});
-   if(bi>=0){const d=t-due[bi]*spb;if(src==='midi')hit[bi]=mid.log[mid.log.length-1];dev[bi]=d*1000;j[bi]=d<-tol?'early':d>tol?'late':'on';v.show(bi);v.mark(bi,j[bi]==='on'?true:j[bi]);if(o.cover&&j[bi]==='early')v.hide(bi);if(!o.rote)learn(ns[bi],true);return}
+   if(bi>=0){let d=t-due[bi]*spb;if(ns[bi].ro&&d>0)d=Math.max(0,d-.35);if(src==='midi')hit[bi]=mid.log[mid.log.length-1];dev[bi]=d*1000;j[bi]=d<-tol?'early':d>tol?'late':'on';v.show(bi);v.mark(bi,j[bi]==='on'?true:j[bi]);if(o.cover&&j[bi]==='early')v.hide(bi);if(!o.rote)learn(ns[bi],true);return}
    const z=ns.findIndex((n,i)=>n.d<0&&!ds[i]&&t>due[i]*spb+.08&&t<(due[i]-n.d)*spb-Math.max(tol,.25));if(z>=0){ds[z]=1;rp++;v.mark(z,false);return}
    const y=ns.findIndex((n,i)=>n.tied&&!ds[i]&&n.m===m&&Math.abs(t-due[i]*spb)<tol+.1);if(y>=0){ds[y]=1;ra++;v.mark(y,false);return}if(src==='midi'||src==='tap')extra++}};
  micLine();bar([...(o.extra||[]),['Start the count',start,'go']]);if((o.extra||[]).length>1)[...$('bar').children].forEach(b=>b.style.flex='1 1 40%')}
@@ -885,8 +976,8 @@ function calib(then,back){calm();screen(true);pad(null);cue('Timing test','Once 
 const hearIt=(mel,from=.15)=>{const spb=60/Math.max(bpm(),60),tl=timeline(mel);tl.ev.forEach(e=>{if(!real(e.n))return;const x=tl.ev.find(q=>q.n.tied&&q.n.m===e.n.m&&q.n.h===e.n.h&&Math.abs(q.at-e.at-e.n.d)<.01);tone(e.n.m,from+e.at*spb,Math.max(.25,(e.n.d+(x?x.n.d:0))*spb-.1),e.n.h==='L'?.17:.27)});return(from+tl.total*spb)*1000};
 
 /* ---------- The four steps ---------- */
-const STEPS={names:'Key names',signs:'Signs',listen:'Listen',slow:'Slowly',beat:'Metronome',meet:'Learn',see:'Distances',feel:'Warm-up',rhy:'Rhythm',find:'Find',quiz:'Theory',read:'New melody'};
-const go=k=>{step=k;calm();game=null;test.see=null;screen(false);say('');bar([]);pad(null);$('steps').className=flow.length>5?'many':'';$('steps').innerHTML=flow.map((s,i)=>`<span class="${i===k?'on':i<k?'was':''}">${STEPS[s]}</span>`).join('');({names,quiz,meet,see,signs,feel,rhy,find,read,listen:songListen,slow,beat:songBeat})[flow[k]]()};
+const STEPS={jam:'Improvise',names:'Key names',signs:'Signs',listen:'Listen',slow:'Slowly',beat:'Metronome',meet:'Learn',see:'Distances',feel:'Warm-up',rhy:'Rhythm',find:'Find',quiz:'Theory',read:'New melody'};
+const go=k=>{step=k;calm();game=null;test.see=null;screen(false);say('');bar([]);pad(null);$('steps').className=flow.length>5?'many':'';$('steps').innerHTML=flow.map((s,i)=>`<span class="${i===k?'on':i<k?'was':''}">${STEPS[s]}</span>`).join('');({jam,names,quiz,meet,see,signs,feel,rhy,find,read,listen:songListen,slow,beat:songBeat})[flow[k]]()};
 const nextStep=()=>step+1<flow.length?go(step+1):finish();
 
 function figure(el,f,l){if(!f){el.remove();return}if(f==='hand')return drawHand(el);
@@ -903,11 +994,11 @@ function meet(k=0){const c=les.c[k];screen(true);cue(les.t,`Lesson ${les.id}, id
  bar([...(k?[['Back',()=>meet(k-1)]]:[]),[k+1<les.c.length?'Next':'Now play',()=>k+1<les.c.length?meet(k+1):nextStep(),'go']]);micLine()}
 
 /* See: name the distance from its shape before playing it */
-const GAP={1:['Step','A step goes from a line to the space next to it.'],2:['Skip','A skip goes to the next line, or the next space.'],3:['Fourth','A fourth goes from a line to a space, and it is wide.'],4:['Fifth','A fifth goes line to line, or space to space, with one left empty between.']};
+const GAP={1:['Step','A step goes from a line to the space next to it.'],2:['Skip','A skip goes to the next line, or the next space.'],3:['Fourth','A fourth goes from a line to a space, and it is wide.'],4:['Fifth','A fifth goes line to line, or space to space, with one left empty between.'],5:['Sixth','A sixth goes from a line to a space, a little wider than a fifth.'],6:['Seventh','A seventh goes line to line, or space to space, and is very wide.'],7:['Octave','An octave goes from a line to a space, and the letter is the same.']};
 function see(k=0,ok=0,prev=0){const l=les,n=10;screen(false);cue('How far apart?',`${k+1} of ${n}. Look at the shape. Do not name the notes.`);
- const g=k<l.see.length?l.see[l.see.length-1-k]:rnd(l.see.filter(x=>x!==prev||Math.random()<.3)),p=l.p[k&1],ms=Object.keys(POS[p].n).map(Number),a=rnd(ms.filter(m=>ms.some(q=>dn(q)===dn(m)+g))),b=ms.find(q=>dn(q)===dn(a)+g),pr=Math.random()<.5?[a,b]:[b,a];
+ const g=k<l.see.length?l.see[l.see.length-1-k]:rnd(l.see.filter(x=>x!==prev||Math.random()<.3)),p=(l.sp||l.p)[k&1],ms=Object.keys(POS[p].n).map(Number),a=rnd(ms.filter(m=>ms.some(q=>dn(q)===dn(m)+g))),b=ms.find(q=>dn(q)===dn(a)+g),pr=Math.random()<.5?[a,b]:[b,a];
  const v=drawScore($('score'),{m:4,bars:[{p,h:POS[p].h,notes:pr.map(m=>N(p,m,1))}],nobar:1},{per:1,max:17,fing:()=>0});let bad=0,fin=0;say('');test.see=GAP[g][0];
- bar(l.see.map(x=>[GAP[x][0],()=>{if(fin)return;if(x===g){fin=1;v.mark(0,true);v.mark(1,true);say(GAP[g][0]+'. Fingers '+POS[p].n[pr[0]]+' and '+POS[p].n[pr[1]]+'.');later(()=>{if(k+1<n)see(k+1,ok+(bad?0:1),g);else{screen(true);$('card').innerHTML=`<h2>${ok+(bad?0:1)} of ${n} on the first look</h2><p>Your eyes now know the shape. Next your hand learns it.</p>`;cue('Shapes seen');say('');bar([['Again',()=>go(step)],['Continue',()=>nextStep(),'go']])}},900)}else{bad=1;say(GAP[x][1]+' Look again.')}}]));micLine()}
+ bar(l.see.map(x=>[GAP[x][0],()=>{if(fin)return;if(x===g){fin=1;v.mark(0,true);v.mark(1,true);say(GAP[g][0]+(l.sp?'. Fingers 1 and 5.':'. Fingers '+POS[p].n[pr[0]]+' and '+POS[p].n[pr[1]]+'.'));later(()=>{if(k+1<n)see(k+1,ok+(bad?0:1),g);else{screen(true);$('card').innerHTML=`<h2>${ok+(bad?0:1)} of ${n} on the first look</h2><p>Your eyes now know the shape. Next your hand learns it.</p>`;cue('Shapes seen');say('');bar([['Again',()=>go(step)],['Continue',()=>nextStep(),'go']])}},900)}else{bad=1;say(GAP[x][1]+' Look again.')}}]));micLine()}
 
 /* Key names: any octave counts */
 const HINT={C:'C is left of the two black keys.',D:'D is between the two black keys.',E:'E is right of the two black keys.',F:'F is left of the three black keys.',G:'G is between the first and second of the three black keys.',A:'A is between the second and third of the three black keys.',B:'B is right of the three black keys.'};
@@ -916,15 +1007,27 @@ function names(k=0,ok=0,prev=''){const n=14,L=k<7?'CDEFGAB'[k]:rnd([...LET].filt
  const next=()=>{fin=1;game=null;say('Yes.');later(()=>{if(k+1<n)return names(k+1,ok+(bad?0:1),L);screen(true);pad(null);$('card').innerHTML=`<h2>${ok+(bad?0:1)} of ${n} on the first try</h2><p>Every key on the piano now has a name you can find.</p>`;cue('Key names done');say('');bar([['Again',()=>go(step)],['Continue',()=>nextStep(),'go']])},600)};
  game={again:()=>names(k,ok,prev),want:()=>fin?null:[60+pc],wrongSelf(){bad=1;say(HINT[L])},note(m){if(fin)return;if(m%12===pc)return next();bad=1;say(`You played ${nm(m)}. ${HINT[L]}`)}};micLine();bar(P.set.input==='self'?answers():[['Show me',()=>{bad=1;drawKeys($('pad'),[55,76],{[60+pc]:{on:1,h:'R',t:''}},P.set.input==='keys');$('pad').hidden=false;say(HINT[L])}]])}
 
+/* Improvise: the app asks for one bar, you answer for one bar, over the 12-bar blues */
+function jam(){const S0=[67,70,72,73,74,77,79],spb=60/bpm(),ch='G G G G C C G G D7 C G G'.split(' '),L=['67:1 70:1 72:2','74:1 72:1 70:1 67:1','72:1 73:1 74:2','67:.5 70:.5 67:1 74:2','72:1 70:1 67:2','74:2 70:1 67:1'];let run=0,used=new Set(),inn=0,out=0,last=0,ans=0,cur=-1,heard=false,timer=0;
+ screen(true);cue('Question and answer',`12 bars at ${bpm()}. The app plays a bar, then you answer.`);const pd=()=>{const hl={};S0.forEach(m=>hl[m]={h:'R',t:m<75?POS.GB.n[m]:'',on:1});pad([66,80],hl)};
+ const show=(a,b)=>{$('card').innerHTML='<h2 style="text-align:center;font-size:44px"></h2><p style="text-align:center"></p>';$('card').children[0].textContent=a;$('card').children[1].textContent=b};show('Ready?','Use only the marked keys. Few notes are enough.');pd();say('');
+ const end=()=>{clearInterval(timer);stopBand();game=null;pad(null);const tot=inn+out;show(tot?`${ans} of 6 answers`:'No notes heard',tot?`${Math.round(100*inn/tot)}% of your notes were in the blues scale. You used ${used.size} of its 6 notes.${last%12===7?' You ended at home, on G.':' Next time try to end on G.'}`:'Try again and play anything you like on the marked keys.');cue('Your blues');say('There is no wrong answer here.');bar([['Again',jam],['Continue',()=>nextStep(),'go']])};
+ const start=()=>{if(run)return;run=1;const c=audio(),t0=c.currentTime+.6+4*spb,x={ch:ch.join(' '),st:'beat'},mel={m:4,bars:ch.map(z=>({ch:z}))};if(P.set.input!=='mic')startBand(bandFor(x,mel),t0,spb);dots(4);let lb=-99;
+  bar([['Stop',()=>{clearInterval(timer);stopBand();game=null;jam()}]]);const me=game={again:jam,want:()=>null,note(m){if(!run)return;const b=Math.floor((c.currentTime-t0)/spb/4);if(b<0||b>11)return;if([7,10,0,1,2,5].includes(m%12)){inn++;used.add(m%12)}else out++;last=m;if(b%2&&!heard){heard=true;ans++}}};
+  timer=setInterval(()=>{if(game!==me||$('play').hidden){clearInterval(timer);stopBand();return}const t=c.currentTime-t0,k=Math.floor(t/spb),b=Math.floor(k/4);if(k!==lb&&k<48){lb=k;dot(k,4);if(k<0)show(String(k+5),'Count with me')}
+   if(k>=0&&b!==cur&&b<12){cur=b;heard=false;if(b%2)show('You',`Bar ${b+1}. Chord ${ch[b]}.`);else{show('Listen',`Bar ${b+1}. Chord ${ch[b]}.`);let at=0;L[b/2].split(' ').forEach(z=>{const[m,d]=z.split(':').map(Number);tone(m,Math.max(0,t0+(b*4+at)*spb-c.currentTime),d*spb*.85,.24);at+=d})}}
+   if(t>48*spb+.3)end()},20)};
+ bar([['Skip',()=>nextStep()],['Start the count',start,'go']]);micLine()}
+
 /* Signs: read loudness and touch signs */
-const SIGN={p:'Soft',f:'Loud',mp:'Medium soft',mf:'Medium loud','<':'Get louder','>':'Get softer','.':'Short','(':'Smooth'};
+const SIGN={p:'Soft',f:'Loud',mp:'Medium soft',mf:'Medium loud',ff:'Very loud','<':'Get louder','>':'Get softer','.':'Short','(':'Smooth'};
 const signSvg=(x,cx,cy,sp)=>x==='<'||x==='>'?hairpin(x,cx-55,cx+55,cy,sp*1.3):x==='.'||x==='('?`<g fill="var(--ink)">${(x==='.'?[0]:[-32,32]).map(q=>`<text class="mus" x="${cx+q-9}" y="${cy+14}" font-size="${sp*4}">\uE0A4</text><rect x="${cx+q+7.6}" y="${cy-38}" width="2" height="50"/>`).join('')}${x==='.'?`<circle cx="${cx}" cy="${cy+36}" r="4"/>`:`<path d="M${cx-32} ${cy+30}Q${cx} ${cy+56} ${cx+32} ${cy+30}" stroke="var(--ink)" stroke-width="3" fill="none"/>`}</g>`:`<g>${dynGlyph(x,cx-(x.length>1?30:14),cy+12,sp*1.5)}</g>`;
 function signs(k=0,ok=0,prev=''){const all=les.sg||Object.keys(SIGN),A=all.length,n=A+4;screen(true);const x=k<A?all[(k*5+2)%A]:rnd(all.filter(q=>q!==prev)),wr=all.filter(q=>q!==x).sort(()=>Math.random()-.5).slice(0,3),op=[x,...wr].sort(()=>Math.random()-.5);let bad=0,fin=0;
  cue('What does it mean?',`${k+1} of ${n}.`);say('');$('card').innerHTML=`<div class="fig"><svg viewBox="0 0 340 170" aria-hidden="true">${signSvg(x,170,80,17)}</svg></div>`;test.see=SIGN[x];
  bar(op.map(q=>[SIGN[q],()=>{if(fin)return;if(q===x){fin=1;say(SIGN[x]+'.');later(()=>{if(k+1<n)signs(k+1,ok+(bad?0:1),x);else{$('card').innerHTML=`<h2>${ok+(bad?0:1)} of ${n} on the first try</h2><p>You will meet these signs in every melody from now on. Whisper soft, say loud.</p>`;cue('Signs learned');say('');bar([['Again',()=>go(step)],['Continue',()=>nextStep(),'go']])}},800)}else{bad=1;say('Not that one. Look again.')}}]));[...$('bar').children].forEach(b=>b.style.flex='1 1 40%');micLine()}
 
 /* Theory: this lesson's questions, then two notes to name from everything learned so far */
-function quizSet(){const qs=les.qz.map(q=>({q:q[0],f:q[1],a:q[2]})),ls=LES.filter(l=>l.id<=les.id),ns=pool(ls).filter(n=>!isB(n.m)&&!/^(MG|E\d|EG|EL|C[RSABC]|H[CFGK]|LQ|RE|[UVDE]\d\d)$/.test(n.p));let last=0;
+function quizSet(){const qs=les.qz.map(q=>({q:q[0],f:q[1],a:q[2]})),ls=LES.filter(l=>l.id<=les.id),ns=pool(ls).filter(n=>!isB(n.m)&&!/^(MG|E\d|EG|EL|C[RSABC]|H[CFGK]|LQ|RE|M[BF]|W\d|O[CE]|Y[DE]|H[ABD]|B[RFGTD]|G[13B]|F[1TM]|D[HBF]|C[UV]|[UVDEKP]\d\d)$/.test(n.p));let last=0;
  for(let i=0;i<2&&ns.length>2;i++){const n=pick(ns,last);last=n.m;const L=nm(n.m),w=[...LET].filter(x=>x!==L&&Math.min((LET.indexOf(x)-LET.indexOf(L)+7)%7,(LET.indexOf(L)-LET.indexOf(x)+7)%7)<=2).sort(()=>Math.random()-.5).slice(0,3);qs.push({q:'Name this note.',n,a:[L,...w]})}return qs}
 function quiz(k=0,ok=0,qs=quizSet()){const n=qs.length;if(k>=n){screen(true);$('card').innerHTML=`<h2>${ok} of ${n} on the first try</h2><p>${ok===n?'You know this well.':'Fine. These ideas come back in the next lessons.'}</p>`;cue('Theory done');say('');bar([['Again',()=>go(step)],[les.pc?'Hear the piece':'Finish',()=>nextStep(),'go']]);return}
  const x=qs[k];let bad=0,fin=0;screen(true);cue('Theory',`${k+1} of ${n}.`);say('');$('card').innerHTML='<div class="fig"></div><h2></h2>';$('card').children[1].textContent=x.q;
@@ -987,26 +1090,26 @@ function read(res=[]){let l={...les,...(les.sr||{})};if(l.mix)l={...l,...rnd(l.m
 /* Songs: listen, play slowly page by page, then with the beat */
 const S=()=>les.pc||les;
 const page=k=>{const x=S(),t=tune(x.pg[k][0],x.pg[k][1],{key:x.key,m:x.m||4,grand:x.grand,time:1}),ch=x.ch.split(' '),n0=x.pg.slice(0,k).reduce((a,q)=>a+q[1].split('|').length,0),show=x.sym&&flat(t).some(n=>n.c);let pv='';
- t.bars.forEach((b,i)=>{b.ch=ch[n0+i];if(!show||b.ch==='-')return;const c=[];b.ch.split('.').forEach((z,q)=>{if(z!==pv)c.push([q/2,z]);pv=z});if(c.length)b.cs=c});
- const L=t.bars[t.bars.length-1];if(x.dc){if(!k)L.mark='Fine';if(k===x.pg.length-1)L.mark='D.C. al Fine'}else if(x.ord)L.rp=1;return t};
+ t.bars.forEach((b,i)=>{b.ch=ch[n0+i];if(!show||b.ch==='-')return;const c=[];b.ch.split('.').forEach((z,q)=>{if(z!==pv)c.push([q/2,z.replace(/^Bb/,'B♭')]);pv=z});if(c.length)b.cs=c});
+ const L=t.bars[t.bars.length-1];if(x.dc){if(!k)L.mark='Fine';if(k===x.pg.length-1)L.mark='D.C. al Fine'}else if(x.ord&&k===(x.rpAt??x.pg.length-1))L.rp=1;return t};
 const ordOf=x=>x.ord||x.pg.map((q,k)=>k);
-const whole=()=>{const o=ordOf(S()),m=page(o[0]);for(let k=1;k<o.length;k++)m.bars.push(...page(o[k]).bars);m.bars[m.bars.length-1].end=1;return m};
+const whole=()=>{const o=ordOf(S()),m=page(o[0]);for(let k=1;k<o.length;k++)m.bars.push(...page(o[k]).bars);m.bars[m.bars.length-1].end=1;while(m.bars.length>4&&m.bars.length%4)m.bars.push({blank:1,p:m.bars[0].p,h:'R',notes:[]});return m};
 const barsOf=k=>{let a=1;for(let i=0;i<k;i++)a+=page(i).bars.length;return[a,a+page(k).bars.length-1]};
 const partOf=k=>S().pg.length>1?`Bars ${barsOf(k).join(' to ')}. `:'';
 const seat=qs=>{const ps=['R','L'].map(h=>qs.find(p=>POS[p].h===h)).filter(Boolean);return ps.length>1?ps.map(p=>`${POS[p].h==='R'?'Right':'Left'}: ${low(POS[p].name)}`).join('. ')+'.':place(ps[0])};
 const songPad=k=>{if(P.set.input==='keys'){const[m]=posKeys(S().pg[k][0],false);pad(m,{})}else pad(null)};
 function songListen(){const x=S();screen(false);pad(null);cue(x.t,x.by);say('Listen once and follow the notes with your eyes.');drawScore($('score'),page(0),{fing});micLine();
  bar([['Hear it',b=>{b.disabled=true;let k=0;const nx=()=>{if(k>=x.pg.length){b.disabled=false;return}const m=page(k++);drawScore($('score'),m,{fing});later(nx,hearIt(m)-150)};nx()}],['Play it myself',()=>{quietUntil=performance.now()+300;nextStep()},'go']])}
-function slow(k=0,ok=0,tot=0,only=false){const x=S();if(k>=x.pg.length||only&&tot){if(only)return songBeat();screen(true);pad(null);cue(x.t,'Slowly');say('');$('card').innerHTML=`<h2>${ok} of ${tot} on the first try</h2><p>${P.set.input==='self'?'Well done. Keep it in your fingers and come back to it.':'Now play the whole piece with the metronome. It does not wait, so keep going after a wrong note.'+(x.dc?' Go back to the start after D.C., and stop at Fine.':x.ord?' Play it twice, as the repeat sign says.':x.pg.length>1?' When you reach the lower line, the upper line already shows what comes next.':'')}</p>`;save();bar([['Again',()=>go(step)],[P.set.input==='self'?'Continue':'With the metronome',()=>nextStep(),'go']]);return}
+function slow(k=0,ok=0,tot=0,only=false){const x=S();if(k>=x.pg.length||only&&tot){if(only)return songBeat();screen(true);pad(null);cue(x.t,'Slowly');say('');$('card').innerHTML=`<h2>${ok} of ${tot} on the first try</h2><p>${P.set.input==='self'?'Well done. Keep it in your fingers and come back to it.':'Now play the whole piece with the metronome. It does not wait, so keep going after a wrong note.'+(x.dc?' Go back to the start after D.C., and stop at Fine.':x.ord?' Follow the repeat sign: go back and play that part once more.':x.pg.length>1?' When you reach the lower line, the upper line already shows what comes next.':'')}</p>`;save();bar([['Again',()=>go(step)],[P.set.input==='self'?'Continue':'With the metronome',()=>nextStep(),'go']]);return}
  screen(false);cue(x.t,partOf(k)+seat(x.pg[k][0]));songPad(k);say(les.id<=9&&!les.song?(k%2?'Now say the note names as you play.':'Say the finger numbers as you play.'):k?'':'Take your time.');waitPlay(page(k),{rote:1,pad:()=>songPad(k),end:r=>slow(k+1,ok+r.first,tot+r.total,only)})}
 /* The whole piece against the metronome. It never waits. The band is an extra */
 const setTempo=d=>{les.tempo=clamp(bpm()+d,40,132);songBeat()};
-function songBeat(){stopBand();const x=S(),mel=whole(),ps=[...new Set(x.pg.flatMap(q=>q[0]))],can=P.set.input!=='mic'&&x.st!=='none',on=P.set.band===true&&can;screen(false);cue(x.t,`${mel.bars.length} bars, metronome at ${bpm()}. `+seat(x.pg[0][0]));
+function songBeat(){stopBand();const x=S(),mel=whole(),ps=[...new Set(x.pg.flatMap(q=>q[0]))],can=P.set.input!=='mic'&&x.st!=='none',on=P.set.band===true&&can;screen(false);cue(x.t,`${mel.bars.filter(b=>!b.blank).length} bars, metronome at ${bpm()}. `+seat(x.pg[0][0]));
  beatPlay(mel,{rote:1,ps,again:()=>songBeat(),roll:mel.bars.length>4,band:on?bandFor(x,mel):null,extra:[['Slower',()=>setTempo(-6)],['Faster',()=>setTempo(6)],...(can?[[on?'Band is on':'Band is off',()=>{P.set.band=!on;save();songBeat()}]]:[])],end:r=>report1(r,x,mel)})}
 function report1(r,x,mel){const tm=r.tm;P.set.last=tm.mean;const key=les.les||les.k,old=(P.best||{})[key],sc=tm.notes*tm.time,first=!old||sc>old.n*old.t||sc===old.n*old.t&&bpm()>old.b;let a=0,w=-1,wb=0;const pm=x.pg.map(()=>0);ordOf(x).forEach(k=>{const n=page(k).bars.length;pm[k]+=r.miss.slice(a,a+n).reduce((u,v)=>u+v,0);a+=n});pm.forEach((c,k)=>{if(c>wb){wb=c;w=k}});
  if(first)P.best={...(P.best||{}),[key]:{n:tm.notes,t:tm.time,b:bpm()}};save();const good=tm.notes>=90&&tm.time>=75;
  screen(true);pad(null);cue(x.t,`Metronome at ${bpm()}.`+(old&&first?' Your best so far.':old?` Best: notes ${old.n}%, timing ${old.t}% at ${old.b}.`:''));
- $('card').innerHTML='<div class="two"><p><b></b>Right notes</p><p><b></b>Timing</p></div><div class="fig" id="tplot"></div><p></p>';$('card').querySelectorAll('.two b').forEach((e,i)=>e.textContent=(i?tm.time:tm.notes)+'%');$('tplot').innerHTML=timePlot(tm,mel.bars.map(b=>flat({bars:[b]}).filter(real).length));
+ $('card').innerHTML='<div class="two"><p><b></b>Right notes</p><p><b></b>Timing</p></div><div class="fig" id="tplot"></div><p></p>';$('card').querySelectorAll('.two b').forEach((e,i)=>e.textContent=(i?tm.time:tm.notes)+'%');$('tplot').innerHTML=timePlot(tm,mel.bars.filter(b=>!b.blank).map(b=>flat({bars:[b]}).filter(real).length));
  $('card').lastChild.textContent=[timeWords(tm),tm.missed?`${tm.missed} missed.`:'',tm.extra?`${tm.extra} wrong ${tm.extra>1?'keys':'key'}.`:''].filter(Boolean).join(' ');say(r.tip||(good?'Steady. That is the feeling to remember.':''));
  bar([['Again',()=>songBeat()],...(w>=0&&!good?[[`Repeat ${barsOf(w).join(' to ')}`,()=>slow(w,0,0,true)]]:good&&bpm()<132?[['Faster',()=>setTempo(6)]]:[]),[les.song?'Finish':'Continue',()=>nextStep(),'go']]);micLine()}
 function songEnd(){save();calm();game=null;screen(true);pad(null);say('');$('steps').innerHTML='';cue('Piece played',les.by);$('card').innerHTML='<div class="scene" id="done"></div><h2></h2><p>Play it again any day, just for pleasure.</p>';$('card').children[1].textContent=les.t;bar([['Again',()=>{const l=les;open(l)}],['Done',()=>close(true),'go']]);drawScene($('done'),'none')}
@@ -1017,7 +1120,7 @@ function finish(){if(les.song)return songEnd();calm();game=null;const id=les.id,
 
 const open=async l=>{if(P.set.input==='midi'&&!mid.names.length){let ok=false;try{ok=await midiOn()}catch(e){}if(!ok){pendingLesson=l;openMidi();return}}
  if(P.set.input==='mic'&&!stream){let ok=false;if(P.set.micok)try{ok=await micOn()}catch(e){}if(!ok){pendingLesson=l;openMic();return}}
- audio();awake();les={...l,tempo:0};flow=l.song?['listen','slow',...(P.set.input==='self'?[]:['beat'])]:l.warm?['find','read']:['meet',...(l.names?['names']:[]),...(l.see?['see']:[]),...(l.signs?['signs']:[]),...(l.feel?['feel']:[]),...(l.rhy?['rhy']:[]),...(l.nw.length||l.fs?['find']:[]),'quiz',...(l.pc?['listen','slow',...(P.set.input==='self'?[]:['beat']),'read']:[])];sess=Date.now();$('home').hidden=true;$('play').hidden=false;testBar();$('mid').classList.toggle('paper',P.set.page==='paper');go(0)};
+ audio();awake();les={...l,tempo:0};flow=l.song?['listen','slow',...(P.set.input==='self'?[]:['beat'])]:l.warm?['find','read']:['meet',...(l.names?['names']:[]),...(l.see?['see']:[]),...(l.signs?['signs']:[]),...(l.feel?['feel']:[]),...(l.rhy?['rhy']:[]),...(l.nw.length||l.fs?['find']:[]),'quiz',...(l.pc?['listen','slow',...(P.set.input==='self'?[]:['beat']),...(l.jam&&P.set.input!=='self'?['jam']:[]),'read']:[])];sess=Date.now();$('home').hidden=true;$('play').hidden=false;testBar();$('mid').classList.toggle('paper',P.set.page==='paper');go(0)};
 function close(){calm();game=null;if(sess){P.days[today()]=(P.days[today()]||0)+Math.min(3600,(Date.now()-sess)/1000|0);sess=0}les=null;micOff();quietUntil=0;try{lock&&lock.release()}catch(e){}save();$('play').hidden=true;$('home').hidden=false;home();scrollTo(0,0)}
 const warmLesson=()=>{const d=LES.filter(l=>P.done[l.k]);if(!d.length)return null;const base=d[d.length-1],o=[...new Set(d.flatMap(l=>l.p))].map(p=>({p,w:Math.random()+pool(d.filter(l=>l.p.includes(p))).filter(n=>n.p===p).reduce((a,n)=>a+1/(1+it(n).s),0)})).sort((a,b)=>b.w-a.w).slice(0,2).map(x=>x.p);
  return{...base,fs:0,warm:1,nw:[],qp:o,all:d}};
