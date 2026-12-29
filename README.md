@@ -1,5 +1,9 @@
 # First Sight
 
-Piano sight-reading practice for beginners: 48 short lessons and 10 songs.
+A piano course for adult beginners, made for the phone: https://dwipayana270.github.io/first-sight/
 
-It reads a MIDI keyboard through a cable. On iPhone, open it in the free MIDIWeb app, because Safari has no MIDI support.
+30 lessons go from finger numbers and middle C to chords, G position, scales, keys, an easy Für Elise and an easy opening of Chopin's Prelude in E minor. Each lesson has a short explanation, a finger warm-up, a theory quiz, a real piece with a backing band, and one new melody for sight-reading.
+
+On iPhone, open the page in the free MIDIWeb app and connect the keyboard with a USB cable.
+
+The earlier sight-reading version is kept under the tag `sight-reading-v1`.
