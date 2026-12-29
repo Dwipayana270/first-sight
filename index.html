@@ -148,7 +148,7 @@ footer{padding:8px 0 50px}
  <h2>Connect your keyboard</h2>
  <p id="ihelp"></p>
  <div class="fig keys" id="ikeys"></div>
- <div id="iheard" aria-live="polite" style="font:500 72px/1 Newsreader,serif;text-align:center;margin:12px 0 4px">–</div><p id="istat" style="text-align:center;margin:0 auto 12px"></p>
+ <div id="iheard" aria-live="polite" style="font:500 clamp(34px,12vw,60px)/1.1 Newsreader,serif;text-align:center;margin:12px 0 4px;min-height:1.1em">–</div><p id="istat" style="text-align:center;margin:0 auto 12px"></p>
  <div class="col"><button class="go" id="igo">Connect</button><a class="alt" id="iapp" href="https://apps.apple.com/app/midiweb-browser/id6757226617" target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:48px;border-radius:12px;font-weight:600;text-decoration:none">Get the free MIDIWeb app</a><button class="alt" id="icopy">Copy the page link</button><button class="alt" id="iself">Practise without it, I check myself</button><button id="iback">Back</button></div>
 </div></section>
 <section class="sheet" id="why" hidden><div class="wrap">
@@ -418,7 +418,19 @@ const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(
 /* ---------- MIDI: the keyboard says exactly which key went down and when ---------- */
 const mid={acc:null,names:[],down:new Set()};
 const live=()=>P.set.input==='mic'||P.set.input==='midi';
-const midiMsg=e=>{const[st,m,v]=e.data||[],k=st&0xf0;if(k===0x90&&v>0){mid.down.add(m);if(P.set.input==='midi'||ear.cb)input(m,'midi')}else if(k===0x80||k===0x90){mid.down.delete(m);if(P.set.input==='midi'&&game&&game.rel&&ac)game.rel(ac.currentTime,m)}};
+/* One event may hold several messages, for example a whole chord, and may leave out repeated status bytes. Read all of it */
+let midStatus=0;
+const midiKey=(on,m)=>{if(on){mid.down.add(m);if(P.set.input==='midi'||ear.cb)input(m,'midi')}else{mid.down.delete(m);if(P.set.input==='midi'&&game&&game.rel&&ac)game.rel(ac.currentTime,m)}heldLine()};
+const midiMsg=e=>{const d=e.data||[];if(test.on&&(d[0]&0xf0)<0xb0)test.log.push({at:performance.now(),where:'   midi',want:'-',src:'bytes',heard:[...d].join(' ')});
+ for(let i=0;i<d.length;){const b=d[i];
+  if(b>=0xf8){i++;continue} // clock and active sensing
+  if(b===0xf0){while(i<d.length&&d[i]!==0xf7)i++;i++;midStatus=0;continue}
+  if(b>=0xf0){i+=b===0xf2?3:b===0xf1||b===0xf3?2:1;midStatus=0;continue}
+  if(b>=0x80){midStatus=b;i++;continue}
+  if(!midStatus){i++;continue}
+  const k=midStatus&0xf0;if(k===0xc0||k===0xd0){i++;continue}
+  const v=d[i+1];if(v==null)break;if(k===0x90)midiKey(v>0,b);else if(k===0x80)midiKey(false,b);i+=2}};
+const heldLine=()=>{const h=[...mid.down].sort((a,b)=>a-b).map(m=>nm(m)+letterOf(m).o).join('  ');if(!$('mids').hidden&&h)$('iheard').textContent=h;const e=$('mic').firstElementChild;if(les&&P.set.input==='midi'&&mid.names.length&&e)e.textContent=h?'Keys down: '+h:'Connected: '+mid.names[0]};
 const bindMidi=()=>{mid.names=[];mid.acc.inputs.forEach(i=>{if(i.state==='disconnected')return;i.onmidimessage=midiMsg;mid.names.push(i.name||'MIDI keyboard')});if(!$('mids').hidden)midiState();if(les&&P.set.input==='midi')micLine()};
 async function midiOn(){if(!navigator.requestMIDIAccess)throw new Error('none');if(!mid.acc){mid.acc=await navigator.requestMIDIAccess();mid.acc.onstatechange=bindMidi}bindMidi();return mid.names.length>0}
 
@@ -592,7 +604,7 @@ function waitPlay(mel,o){const ns=flat(mel),two=isDuo(mel),v=drawScore($('score'
    if(e){if(!got.size)gt=now;got.add(e);if(got.size<g.length){const me=c;clearTimeout(wait);wait=setTimeout(()=>{if(over||c!==me||!got.size||got.size===g.length)return;const h=[...got],mis=g.filter(e=>!got.has(e));if(test.on&&src==='mic'){test.log.push({at:performance.now(),where:'   not heard',want:mis.map(e=>octave(e.n.m)+' ['+((ear.E&&ear.E.prof[e.n.m])||[]).join(' ')+']').join(', '),src:'heard',heard:h.map(e=>octave(e.n.m)).join('+')});ear.E.prof={}}
     if(src==='mic'&&mis.length===1){const q=mis[0].n.m;lost[q]=(lost[q]||0)+1;if(lost[q]>=3){done();say(`Your phone cannot hear ${nm(q)} well here, so I count it.`);return}}
     const one=new Set(h.map(e=>e.n.h)).size===1&&hands()&&g.filter(e=>e.n.h===h[0].n.h).length===h.length;apart(src!=='mic'&&src!=='midi'?'Play them together.':one?`Only the ${hw(h[0].n.h)} hand played. Play both together.`:`I got only ${h.map(e=>(hands()?hw(e.n.h)+' ':'')+nm(e.n.m)).join(', ')}. Play all of them together.`)},src==='mic'?750:src==='midi'?500:1800);return}
-    clearTimeout(wait);if((src==='mic'||src==='midi')&&g.length>1&&Math.abs(now-gt)>(src==='midi'?.18:.32)){apart('Right notes. Now at the same moment.');return}done();return}
+    clearTimeout(wait);if((src==='mic'||src==='midi')&&g.length>1&&Math.abs(now-gt)>(src==='midi'?.25:.32)){apart('Right notes. Now at the same moment.');return}done();return}
    if((src!=='midi'&&last.includes(m))||g.some(e=>e.n.m===m))return; // still ringing
    const q=g.filter(e=>!got.has(e)).sort((a,b)=>Math.abs(a.n.m-m)-Math.abs(b.n.m-m))[0]||g[0];
    if(m%12===q.n.m%12){say(where(m,q.n.m));return}
@@ -819,10 +831,10 @@ addEventListener('error',e=>test.log.push({at:performance.now(),where:'error',wa
 let pendingLesson=null;
 const onClaude=()=>/claude/.test(location.hostname)||window.top!==window;
 function midiState(){const has=!!navigator.requestMIDIAccess&&!mid.fail,n=mid.names[0];$('iapp').hidden=has;$('icopy').hidden=has;$('igo').hidden=!has;$('ikeys').hidden=!has;$('iheard').hidden=!has;
- $('ihelp').textContent=!has?(onClaude()?'This copy of the page cannot read MIDI. Use the copy on your own web address, inside the free MIDIWeb app.':'Safari and Chrome on iPhone cannot read MIDI. Install the free MIDIWeb app, then open this page inside it.'):n?'Play middle C, the third C from the left.':'Plug the cable into the keyboard and the phone, then switch the keyboard on.';
+ $('ihelp').textContent=!has?(onClaude()?'This copy of the page cannot read MIDI. Use the copy on your own web address, inside the free MIDIWeb app.':'Safari and Chrome on iPhone cannot read MIDI. Install the free MIDIWeb app, then open this page inside it.'):n?'Play middle C, the third C from the left. Then try a few keys together: you should see all of them.':'Plug the cable into the keyboard and the phone, then switch the keyboard on.';
  $('istat').textContent=!has?'':n?'Connected: '+n:'No keyboard found yet.';$('igo').textContent=n?'Continue':'Look again'}
 async function openMidi(){$('mids').hidden=false;$('iheard').textContent='–';drawKeys($('ikeys'),[60,72],{60:{on:1,h:'R',t:1}});
- ear.cb=m=>{$('iheard').textContent=nm(m)+(letterOf(m).o);$('istat').textContent=m===60?'That is middle C. Ready.':m%12===0?`That is a C, but ${m>60?'higher':'lower'}. If you pressed the third C from the left, reset the octave shift on the keyboard.`:where(m,60)};
+ ear.cb=m=>{$('istat').textContent=m===60?'That is middle C. Ready.':m%12===0?`That is a C, but ${m>60?'higher':'lower'}. If you pressed the third C from the left, reset the octave shift on the keyboard.`:where(m,60)};
  try{await midiOn();mid.fail=false}catch(e){mid.fail=true}midiState()}
 const midiDone=()=>{ear.cb=null;$('mids').hidden=true;const l=pendingLesson;pendingLesson=null;if(l)open(l);else if(les){micLine();if($('steps').children.length)go(step)}};
 $('igo').onclick=async()=>{if(mid.names.length){P.set.input='midi';save();midiDone();return}mid.acc=null;try{await midiOn()}catch(e){mid.fail=true}midiState()};
